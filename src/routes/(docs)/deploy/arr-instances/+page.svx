@@ -2,7 +2,72 @@
 layout: docs
 title: Arr Instances
 blurb: Connecting Radarr and Sonarr to Profilarr and browsing their libraries.
+author: https://github.com/santiagosayshey
 order: 1
+next: [deploy/sync]
 ---
 
-TODO: Connecting Radarr and Sonarr to Profilarr. Covers adding an instance and testing the connection, the external URL used for links, Basic Auth credentials for an Arr behind a reverse proxy login, which a URL change clears unless they are re-entered, the Library view with scores and which profiles a database manages, library refresh intervals, and the Logs tab, which shows the Arr's own logs. Also covers the detected version and API generation shown under the API key after a connection test, which Profilarr re-checks at startup and before every sync, and the Experimental label on Sonarr v5 instances.
+<script>
+	import Callout from '#lib/client/ui/callout/Callout.svelte';
+	import ThemeImage from '#lib/client/ui/markdown/image/ThemeImage.svelte';
+</script>
+
+An Arr instance in Profilarr is a connection to one Radarr or Sonarr server. Each instance gets its own tabs for Library, Sync, Drift, Upgrades, Renames, Logs, and Settings, so you can connect as many servers as you run and manage each one independently.
+
+## Adding an Instance
+
+Open **Arrs** and add an instance. Give it a name, pick Radarr or Sonarr as its type (the type can't be changed after creation), and enter its URL and API key. You can also add tags to organize instances in the list.
+
+Click **Test Connection** to check that Profilarr can reach the Arr, then save.
+
+<Callout type="info">
+
+The URL has to work from inside Profilarr. If you run Profilarr in Docker, `localhost` points to the Profilarr container itself, so use the Arr's container name on the same Docker network instead (like `http://radarr:7878`).
+
+</Callout>
+
+<ThemeImage
+	light="/images/docs_arr_instances_settings[style=light].png"
+	dark="/images/docs_arr_instances_settings[style=dark].png"
+	alt="The Settings tab for the Movies Radarr instance, showing its Name, locked Type, URL, External URL, hidden API Key with Test Connection and the detected version 6.4.4.10685 API v3 below it, Basic Auth fields, the 1080p tag, hourly Library Refresh, and weekly Cleanup settings."
+	border />
+
+### External URL
+
+If you open your Arr from a different address than the one Profilarr uses to reach it, set an External URL. For example, Profilarr might talk to Radarr over a Docker network at `http://radarr:7878`, while your browser reaches it through a [reverse proxy](/installation/reverse-proxy) at `https://radarr.example.com`.
+
+Profilarr uses the External URL for "Open in Radarr" and "Open in Sonarr" links, including links from the Library tab. Leave it blank if your browser uses the same URL as Profilarr.
+
+### Basic Auth
+
+If a reverse proxy protects your Arr with HTTP Basic Auth, enter the username and password under Basic Auth. When editing an existing instance, leave both fields blank to keep the saved credentials; changing the URL clears them unless you re-enter them.
+
+## Version Detection
+
+Profilarr detects each Arr's version and API generation on its own and adjusts how it talks to the server automatically, so you never have to pick a version by hand. It checks when you test the connection, at startup, whenever you change the URL or API key, and before every sync and drift check, so upgrading or rolling back an Arr is picked up on its own.
+
+You can see the last detected version and API generation under the API key field in **Settings**. If a check fails while an Arr is restarting, Profilarr keeps the last version it saw.
+
+Versions whose support is still in beta show an `Experimental` label in the Arr list and a note under the API key in **Settings** (for example, Sonarr v5; see [Sync](/deploy/sync) for how Profilarr adapts syncing for it).
+
+## Library
+
+The Library tab shows the movies (Radarr) or series (Sonarr) in that Arr, in either table or card view. You can search, sort, customize visible columns or fields, filter by quality, release group, custom format, score, profile, or status, and open any item directly in Radarr or Sonarr.
+
+Each downloaded item shows its custom format score against the profile's upgrade cutoff. Expand a row (or open item details in card view) to see the file and each matched custom format, or browse seasons and episodes for Sonarr series.
+
+<ThemeImage
+	light="/images/docs_arr_instances_library[style=light].png"
+	dark="/images/docs_arr_instances_library[style=dark].png"
+	alt="The Library tab for the Movies instance in Table view, listing movies with their Status, Quality, 1080p Quality profile badge, custom format score and cutoff progress bar, Size, Popularity, Added date, and Release Group, with 10 Things I Hate About You and 12 Angry Men expanded to show their filenames and matched custom format scores."
+	border />
+
+Each item's quality profile badge also tells you whether Profilarr manages that profile. Profiles that aren't synced from a database are highlighted as not managed by Profilarr, and you can filter the library by **Profile Managed By** (`Profilarr` or `External`) to find them.
+
+### Library Refresh
+
+Profilarr caches library data so browsing stays fast. Click the refresh button in the Library toolbar to fetch fresh data on demand, or set a background library refresh interval under **Settings** (from every 10 minutes up to weekly). New instances default to `Manual`.
+
+## Logs
+
+The Logs tab shows the Arr's own application logs rather than Profilarr's (Profilarr's own logs live under [Logs](/monitoring/logs)). You can search by message or source, filter by minimum log level (`Fatal` down to `Trace`), change rows per page, refresh on demand, and copy individual entries to your clipboard.
