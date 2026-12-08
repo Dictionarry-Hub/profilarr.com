@@ -8,16 +8,54 @@ updates:
           interval: monthly
           time: '14:00'
           timezone: 'Australia/Adelaide'
+      # Minor and patch updates share one PR. Each major gets its own, so one
+      # breaking upgrade can't hold back the rest, except for packages that
+      # require each other's majors, which move together. Dependabot uses the
+      # first group that matches, so the major groups come before `npm`.
       groups:
+          tailwind-major:
+              patterns:
+                  - 'tailwindcss'
+                  - '@tailwindcss/*'
+                  - 'prettier-plugin-tailwindcss'
+              update-types:
+                  - major
+          svelte-vite-major:
+              patterns:
+                  - 'svelte'
+                  - 'svelte-check'
+                  - '@sveltejs/*'
+                  - 'vite'
+                  - '@lucide/svelte'
+              update-types:
+                  - major
+          eslint-major:
+              patterns:
+                  - 'eslint'
+                  - '@eslint/js'
+                  - 'typescript-eslint'
+                  - 'eslint-plugin-svelte'
+              update-types:
+                  - major
+          prettier-major:
+              patterns:
+                  - 'prettier'
+                  - 'prettier-plugin-svelte'
+              update-types:
+                  - major
           npm:
               patterns:
                   - '*'
+              update-types:
+                  - minor
+                  - patch
               # Pinned because tooling/markdown/mermaid.ts depends on its output
               # shape. Separate PRs let tests/tooling/mermaid.test.ts vet each bump.
               exclude-patterns:
                   - beautiful-mermaid
       cooldown:
           default-days: 7
+          semver-major-days: 30
       ignore:
           - dependency-name: remark-math
             update-types:
@@ -48,5 +86,8 @@ updates:
           github:
               patterns:
                   - '*'
+              update-types:
+                  - minor
+                  - patch
       cooldown:
           default-days: 7
