@@ -57,8 +57,8 @@ KaTeX rendering happens at build time; the KaTeX stylesheet is imported per-arti
 ## Diagrams
 
 Fenced code blocks with the `mermaid` language render to inline SVG at build time. The mdsvex
-`highlighter` in `vite.config.ts` sends them to `mermaidBlock` in `tooling/markdown/mermaid.ts`
-and passes every other language to mdsvex's default Prism highlighter. The Markdown mirrors ship the
+`highlighter` in `vite.config.ts` sends them to `mermaidBlock` in `tooling/markdown/mermaid.ts` and
+passes every other language to mdsvex's default Prism highlighter. The Markdown mirrors ship the
 fence source verbatim (see [llm.md](../backend/llm.md#docs-dev-log-and-wiki-artifacts)), so models
 read the Mermaid and browsers get the SVG. No Mermaid JavaScript reaches the browser.
 
