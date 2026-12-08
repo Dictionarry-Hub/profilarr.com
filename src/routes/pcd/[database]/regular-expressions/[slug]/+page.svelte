@@ -1,15 +1,15 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import EntityHistory from '$lib/client/pcd/EntityHistory.svelte';
-	import EntityView from '$lib/client/pcd/EntityView.svelte';
-	import AdaptiveList from '$lib/client/ui/adaptive-list/AdaptiveList.svelte';
-	import Badge from '$lib/client/ui/badge/Badge.svelte';
-	import PageHeader from '$lib/client/ui/header/PageHeader.svelte';
-	import CodeBlock from '$lib/client/ui/markdown/code/CodeBlock.svelte';
-	import PageActionsMenu from '$lib/client/ui/page-actions/PageActionsMenu.svelte';
-	import type { PageFormatAction } from '$lib/client/ui/page-actions/types';
-	import SEO from '$lib/client/ui/utils/SEO.svelte';
-	import type { Column } from '$lib/client/ui/table/types';
+	import EntityHistory from '#lib/client/pcd/EntityHistory.svelte';
+	import EntityView from '#lib/client/pcd/EntityView.svelte';
+	import AdaptiveList from '#lib/client/ui/adaptive-list/AdaptiveList.svelte';
+	import Badge from '#lib/client/ui/badge/Badge.svelte';
+	import PageHeader from '#lib/client/ui/header/PageHeader.svelte';
+	import CodeBlock from '#lib/client/ui/markdown/code/CodeBlock.svelte';
+	import PageActionsMenu from '#lib/client/ui/page-actions/PageActionsMenu.svelte';
+	import type { PageFormatAction } from '#lib/client/ui/page-actions/types.ts';
+	import SEO from '#lib/client/ui/utils/SEO.svelte';
+	import type { Column } from '#lib/client/ui/table/types.ts';
 	import { FlaskConical, Regex } from '@lucide/svelte';
 
 	let { data } = $props();

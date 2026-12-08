@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import SEO from '$lib/client/ui/utils/SEO.svelte';
-	import Button from '$lib/client/ui/button/Button.svelte';
+	import SEO from '#lib/client/ui/utils/SEO.svelte';
+	import Button from '#lib/client/ui/button/Button.svelte';
 	import { House } from '@lucide/svelte';
 
 	interface ErrorContent {

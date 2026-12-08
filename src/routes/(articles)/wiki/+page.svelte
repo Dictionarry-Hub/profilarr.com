@@ -1,7 +1,7 @@
 <script lang="ts">
-	import ListPage from '$lib/client/ui/list-page/ListPage.svelte';
-	import DateTime from '$lib/client/ui/datetime/DateTime.svelte';
-	import type { Column } from '$lib/client/ui/table/types';
+	import ListPage from '#lib/client/ui/list-page/ListPage.svelte';
+	import DateTime from '#lib/client/ui/datetime/DateTime.svelte';
+	import type { Column } from '#lib/client/ui/table/types.ts';
 
 	let { data } = $props();
 

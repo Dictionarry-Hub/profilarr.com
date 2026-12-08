@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { createIndex, popular, search, type SearchResult } from '$lib/client/search';
-import { damerauLevenshtein } from '$lib/client/search/distance';
-import { termKey, tokenize } from '$lib/client/search/normalize';
-import type { SearchEntry } from '$lib/shared/utils/search/types';
+import { createIndex, popular, search, type SearchResult } from '#lib/client/search/index.ts';
+import { damerauLevenshtein } from '#lib/client/search/distance.ts';
+import { termKey, tokenize } from '#lib/client/search/normalize.ts';
+import type { SearchEntry } from '#lib/shared/utils/search/types.ts';
 
 function entry(overrides: Partial<SearchEntry> = {}): SearchEntry {
 	return {

@@ -1,5 +1,5 @@
 import { FlaskConical, Hammer, Send } from '@lucide/svelte';
-import type { Screenshot } from '$lib/shared/utils/llm/components.js';
+import type { Screenshot } from '#lib/shared/utils/llm/components.js';
 
 // Component data for the home page. The page renders it and the Markdown
 // mirror serializes it, so both show the same thing.

@@ -1,16 +1,16 @@
 <script lang="ts">
-	import Callout from '$lib/client/ui/callout/Callout.svelte';
-	import SEO from '$lib/client/ui/utils/SEO.svelte';
-	import PageHeader from '$lib/client/ui/header/PageHeader.svelte';
-	import Badge from '$lib/client/ui/badge/Badge.svelte';
-	import AdaptiveList from '$lib/client/ui/adaptive-list/AdaptiveList.svelte';
-	import CopyMarkdown from '$lib/client/ui/copy-markdown/CopyMarkdown.svelte';
-	import PageActionsMenu from '$lib/client/ui/page-actions/PageActionsMenu.svelte';
-	import Tooltip from '$lib/client/ui/tooltip/Tooltip.svelte';
+	import Callout from '#lib/client/ui/callout/Callout.svelte';
+	import SEO from '#lib/client/ui/utils/SEO.svelte';
+	import PageHeader from '#lib/client/ui/header/PageHeader.svelte';
+	import Badge from '#lib/client/ui/badge/Badge.svelte';
+	import AdaptiveList from '#lib/client/ui/adaptive-list/AdaptiveList.svelte';
+	import CopyMarkdown from '#lib/client/ui/copy-markdown/CopyMarkdown.svelte';
+	import PageActionsMenu from '#lib/client/ui/page-actions/PageActionsMenu.svelte';
+	import Tooltip from '#lib/client/ui/tooltip/Tooltip.svelte';
 	import EndpointSection from './EndpointSection.svelte';
-	import { operationSlug } from '$lib/shared/utils/llm/index.js';
-	import type { Column } from '$lib/client/ui/table/types';
-	import type { AuthInfo } from '$lib/types/api';
+	import { operationSlug } from '#lib/shared/utils/llm/index.js';
+	import type { Column } from '#lib/client/ui/table/types.ts';
+	import type { AuthInfo } from '#lib/types/api.ts';
 
 	let { data } = $props();
 	const spec = $derived(data.spec);

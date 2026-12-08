@@ -1,15 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { customFormatToMarkdown } from '$lib/shared/utils/llm/pcd';
-import { sortConditions } from '$lib/shared/utils/pcd/conditions';
-import { formatConditionValue } from '$lib/shared/utils/pcd/format';
-import { customFormatToYaml } from '$lib/shared/utils/yaml/pcd';
+import { customFormatToMarkdown } from '#lib/shared/utils/llm/pcd.ts';
+import { sortConditions } from '#lib/shared/utils/pcd/conditions.ts';
+import { formatConditionValue } from '#lib/shared/utils/pcd/format.ts';
+import { customFormatToYaml } from '#lib/shared/utils/yaml/pcd.ts';
 import type {
 	CompiledDatabase,
 	Condition,
 	ConditionData,
 	ConditionType,
 	CustomFormat
-} from '$lib/types/pcd';
+} from '#lib/types/pcd.ts';
 
 const mappedValues: [ConditionData, string][] = [
 	[{ type: 'source', source: 'unknown' }, 'Unknown'],

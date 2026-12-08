@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DESCRIPTION_PLACEHOLDER, populatePrompt } from '$lib/shared/utils/llm/prompt';
+import { DESCRIPTION_PLACEHOLDER, populatePrompt } from '#lib/shared/utils/llm/prompt.ts';
 import {
 	upgradePrompt,
 	upgradeFieldCatalog

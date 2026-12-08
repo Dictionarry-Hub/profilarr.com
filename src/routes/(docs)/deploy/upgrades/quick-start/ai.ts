@@ -1,5 +1,5 @@
-import type { CodeExample } from '$lib/shared/utils/llm/components.js';
-import { DESCRIPTION_PLACEHOLDER } from '$lib/shared/utils/llm/prompt.js';
+import type { CodeExample } from '#lib/shared/utils/llm/components.js';
+import { DESCRIPTION_PLACEHOLDER } from '#lib/shared/utils/llm/prompt.js';
 import { sharedFields, radarrFields, sonarrFields } from '../fields/data';
 import { selectors } from '../selection/data';
 

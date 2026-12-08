@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { wrapIndent } from '$lib/client/ui/markdown/code/indent';
+import { wrapIndent } from '#lib/client/ui/markdown/code/indent.ts';
 
 describe('wrapIndent', () => {
 	it("uses a line's own indentation", () => {

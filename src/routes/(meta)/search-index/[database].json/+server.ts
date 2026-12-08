@@ -1,8 +1,8 @@
 import { error } from '@sveltejs/kit';
 import type { EntryGenerator, RequestHandler } from './$types';
-import { buildPcdEntries } from '$lib/shared/utils/search/pcd.js';
-import { applyRatings } from '$lib/shared/utils/search/ratings.js';
-import type { CompiledDatabase } from '$lib/types/pcd';
+import { buildPcdEntries } from '#lib/shared/utils/search/pcd.js';
+import { applyRatings } from '#lib/shared/utils/search/ratings.js';
+import type { CompiledDatabase } from '#lib/types/pcd.ts';
 
 export const prerender = true;
 
@@ -23,7 +23,7 @@ export const entries: EntryGenerator = () => {
 export const GET: RequestHandler = async ({ params }) => {
 	let data: CompiledDatabase;
 	try {
-		const module = await import(`$lib/data/pcd/${params.database}.json`);
+		const module = await import(`#lib/data/pcd/${params.database}.json`);
 		data = module.default as CompiledDatabase;
 	} catch {
 		error(404, 'Database not found');

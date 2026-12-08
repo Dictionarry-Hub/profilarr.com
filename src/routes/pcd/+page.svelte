@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { onMount } from 'svelte';
-	import { database } from '$lib/client/ui/database/database.svelte';
-	import SEO from '$lib/client/ui/utils/SEO.svelte';
+	import { database } from '#lib/client/ui/database/database.svelte.ts';
+	import SEO from '#lib/client/ui/utils/SEO.svelte';
 
 	let { data } = $props();
 

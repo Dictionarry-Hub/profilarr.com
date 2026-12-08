@@ -8,9 +8,9 @@ order: 3
 ---
 
 <script>
-	import AdaptiveList from '$lib/client/ui/adaptive-list/AdaptiveList.svelte';
-	import Badge from '$lib/client/ui/badge/Badge.svelte';
-	import Callout from '$lib/client/ui/callout/Callout.svelte';
+	import AdaptiveList from '#lib/client/ui/adaptive-list/AdaptiveList.svelte';
+	import Badge from '#lib/client/ui/badge/Badge.svelte';
+	import Callout from '#lib/client/ui/callout/Callout.svelte';
 	import { requirements, requirementColumns, guides, guideColumns } from './data';
 </script>
 

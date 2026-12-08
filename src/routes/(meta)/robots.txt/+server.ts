@@ -1,5 +1,5 @@
 import type { RequestHandler } from './$types';
-import { SITE_URL } from '$lib/shared/utils/llm/site.js';
+import { SITE_URL } from '#lib/shared/utils/llm/site.js';
 
 // A route rather than a static file so the sitemap line carries the
 // configured site origin.

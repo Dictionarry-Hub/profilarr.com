@@ -6,7 +6,7 @@ import {
 	type DocIndexEntry,
 	type DocMeta,
 	type DocSource
-} from '$lib/shared/utils/llm/docs.js';
+} from '#lib/shared/utils/llm/docs.js';
 import { lastCommit } from './git';
 
 // Every docs page's metadata: the root page, which is the site's home page,

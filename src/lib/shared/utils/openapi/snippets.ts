@@ -1,5 +1,5 @@
-import type { ApiEndpoint } from '$lib/types/api';
-import type { CodeSnippet } from '$lib/types/api';
+import type { ApiEndpoint } from '#lib/types/api.ts';
+import type { CodeSnippet } from '#lib/types/api.ts';
 
 export function generateSnippets(endpoint: ApiEndpoint, baseUrl: string): CodeSnippet[] {
 	return [

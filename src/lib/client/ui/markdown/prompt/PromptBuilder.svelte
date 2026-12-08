@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { onDestroy } from 'svelte';
 	import { Copy, Check, CircleAlert } from '@lucide/svelte';
-	import Button from '$lib/client/ui/button/Button.svelte';
-	import Tooltip from '$lib/client/ui/tooltip/Tooltip.svelte';
-	import type { CodeExample } from '$lib/shared/utils/llm/components';
-	import { populatePrompt } from '$lib/shared/utils/llm/prompt';
+	import Button from '#lib/client/ui/button/Button.svelte';
+	import Tooltip from '#lib/client/ui/tooltip/Tooltip.svelte';
+	import type { CodeExample } from '#lib/shared/utils/llm/components.ts';
+	import { populatePrompt } from '#lib/shared/utils/llm/prompt.ts';
 
 	let { prompt, placeholder = '' }: { prompt: CodeExample; placeholder?: string } = $props();
 	const id = $props.id();

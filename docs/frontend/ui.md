@@ -29,7 +29,7 @@ Renders `<title>`, Open Graph, Twitter Card, description, and theme-color meta t
 
 ```svelte
 <script lang="ts">
-	import SEO from '$lib/client/ui/utils/SEO.svelte';
+	import SEO from '#lib/client/ui/utils/SEO.svelte';
 </script>
 
 <SEO
@@ -67,7 +67,7 @@ Variant mapping:
 
 ```svelte
 <script lang="ts">
-	import Button from '$lib/client/ui/button/Button.svelte';
+	import Button from '#lib/client/ui/button/Button.svelte';
 </script>
 
 <Button
@@ -97,8 +97,8 @@ Portals to `<body>` and clamps to the viewport.
 
 ```svelte
 <script lang="ts">
-	import Tooltip from '$lib/client/ui/tooltip/Tooltip.svelte';
-	import Button from '$lib/client/ui/button/Button.svelte';
+	import Tooltip from '#lib/client/ui/tooltip/Tooltip.svelte';
+	import Button from '#lib/client/ui/button/Button.svelte';
 </script>
 
 <Tooltip
@@ -125,7 +125,7 @@ positioning - the consumer controls those via class passthrough.
 
 ```svelte
 <script lang="ts">
-	import Card from '$lib/client/ui/card/Card.svelte';
+	import Card from '#lib/client/ui/card/Card.svelte';
 </script>
 
 <Card class="p-6">Content panel</Card>
@@ -177,8 +177,8 @@ the card grid, for controls such as the quality list's show-disabled button.
 
 ```svelte
 <script lang="ts">
-	import AdaptiveList from '$lib/client/ui/adaptive-list/AdaptiveList.svelte';
-	import type { Column } from '$lib/client/ui/table/types';
+	import AdaptiveList from '#lib/client/ui/adaptive-list/AdaptiveList.svelte';
+	import type { Column } from '#lib/client/ui/table/types.ts';
 </script>
 
 <AdaptiveList
@@ -385,7 +385,7 @@ internal `m-auto` shorthand), e.g. `mt-[12svh]` for a command-palette position.
 
 ```svelte
 <script lang="ts">
-	import Dialog from '$lib/client/ui/dialog/Dialog.svelte';
+	import Dialog from '#lib/client/ui/dialog/Dialog.svelte';
 
 	let open = $state(false);
 </script>
@@ -788,8 +788,8 @@ one page, the tooltip and `ariaLabel` must state the copy scope, not just the fo
 
 ```svelte
 <script lang="ts">
-	import CopyMarkdown from '$lib/client/ui/copy-markdown/CopyMarkdown.svelte';
-	import Tooltip from '$lib/client/ui/tooltip/Tooltip.svelte';
+	import CopyMarkdown from '#lib/client/ui/copy-markdown/CopyMarkdown.svelte';
+	import Tooltip from '#lib/client/ui/tooltip/Tooltip.svelte';
 </script>
 
 <CopyMarkdown
@@ -828,7 +828,7 @@ e.g. the API reference uses `Read {url} and help me use this API.`
 
 ```svelte
 <script lang="ts">
-	import AiMenu from '$lib/client/ui/ai-menu/AiMenu.svelte';
+	import AiMenu from '#lib/client/ui/ai-menu/AiMenu.svelte';
 </script>
 
 <AiMenu

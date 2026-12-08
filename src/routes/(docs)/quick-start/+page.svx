@@ -8,11 +8,11 @@ next: [build, test]
 ---
 
 <script>
-	import Callout from '$lib/client/ui/callout/Callout.svelte';
-	import CodeBlock from '$lib/client/ui/markdown/code/CodeBlock.svelte';
-	import MoreInfo from '$lib/client/ui/markdown/more-info/MoreInfo.svelte';
-	import Screenshots from '$lib/client/ui/markdown/screenshots/Screenshots.svelte';
-	import ThemeImage from '$lib/client/ui/markdown/image/ThemeImage.svelte';
+	import Callout from '#lib/client/ui/callout/Callout.svelte';
+	import CodeBlock from '#lib/client/ui/markdown/code/CodeBlock.svelte';
+	import MoreInfo from '#lib/client/ui/markdown/more-info/MoreInfo.svelte';
+	import Screenshots from '#lib/client/ui/markdown/screenshots/Screenshots.svelte';
+	import ThemeImage from '#lib/client/ui/markdown/image/ThemeImage.svelte';
 	import { install, radarrScreens } from './data';
 </script>
 

@@ -9,11 +9,11 @@ import type {
 	QualityDefinitionConfig,
 	QualityProfile,
 	RegularExpression
-} from '$lib/types/pcd';
-import { SITE_URL } from '$lib/shared/utils/llm/site.js';
-import { sortConditions } from '$lib/shared/utils/pcd/conditions';
-import { profileCustomFormatScores } from '$lib/shared/utils/pcd/references';
-import { slugify } from '$lib/shared/utils/slug';
+} from '#lib/types/pcd.ts';
+import { SITE_URL } from '#lib/shared/utils/llm/site.js';
+import { sortConditions } from '#lib/shared/utils/pcd/conditions.ts';
+import { profileCustomFormatScores } from '#lib/shared/utils/pcd/references.ts';
+import { slugify } from '#lib/shared/utils/slug.ts';
 import { stringifyYaml } from './stringify.js';
 
 export function customFormatToYaml(data: CompiledDatabase, format: CustomFormat): string {

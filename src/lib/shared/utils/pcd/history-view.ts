@@ -5,7 +5,7 @@
 // 95% of all changes ever made. Anything else falls back to a YAML diff of
 // the changed subtree, in the same YAML the entity export view uses.
 
-import type { EntityChange, Condition, QualityEntry, ProfileScore } from '$lib/types/pcd';
+import type { EntityChange, Condition, QualityEntry, ProfileScore } from '#lib/types/pcd.ts';
 import {
 	formatConditionArrType,
 	formatConditionType,

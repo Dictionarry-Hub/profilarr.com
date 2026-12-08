@@ -10,7 +10,7 @@ import {
 	tokenize,
 	type FilterField,
 	type FilterRule
-} from '$lib/shared/utils/filter/rules';
+} from '#lib/shared/utils/filter/rules.ts';
 
 interface Row {
 	name: string;

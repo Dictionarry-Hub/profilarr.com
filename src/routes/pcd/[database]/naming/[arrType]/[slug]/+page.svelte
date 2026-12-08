@@ -1,19 +1,19 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import EntityHistory from '$lib/client/pcd/EntityHistory.svelte';
-	import EntityView from '$lib/client/pcd/EntityView.svelte';
-	import AdaptiveList from '$lib/client/ui/adaptive-list/AdaptiveList.svelte';
-	import Badge from '$lib/client/ui/badge/Badge.svelte';
-	import PageHeader from '$lib/client/ui/header/PageHeader.svelte';
-	import PageActionsMenu from '$lib/client/ui/page-actions/PageActionsMenu.svelte';
-	import type { PageFormatAction } from '$lib/client/ui/page-actions/types';
-	import SEO from '$lib/client/ui/utils/SEO.svelte';
+	import EntityHistory from '#lib/client/pcd/EntityHistory.svelte';
+	import EntityView from '#lib/client/pcd/EntityView.svelte';
+	import AdaptiveList from '#lib/client/ui/adaptive-list/AdaptiveList.svelte';
+	import Badge from '#lib/client/ui/badge/Badge.svelte';
+	import PageHeader from '#lib/client/ui/header/PageHeader.svelte';
+	import PageActionsMenu from '#lib/client/ui/page-actions/PageActionsMenu.svelte';
+	import type { PageFormatAction } from '#lib/client/ui/page-actions/types.ts';
+	import SEO from '#lib/client/ui/utils/SEO.svelte';
 	import {
 		NAMING_FORMAT_LABELS,
 		COLON_REPLACEMENT_LABELS,
 		MULTI_EPISODE_LABELS
-	} from '$lib/shared/utils/pcd/format';
-	import type { Column } from '$lib/client/ui/table/types';
+	} from '#lib/shared/utils/pcd/format.ts';
+	import type { Column } from '#lib/client/ui/table/types.ts';
 
 	let { data } = $props();
 	const naming = $derived(data.naming);

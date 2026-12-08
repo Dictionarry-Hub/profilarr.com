@@ -1,6 +1,6 @@
 import pcdNavData from '../../../data/pcd/index.json';
 import { slugify } from '../slug.js';
-import type { PcdNavDatabase, PcdNavIndex } from '$lib/types/pcd';
+import type { PcdNavDatabase, PcdNavIndex } from '#lib/types/pcd.ts';
 
 type NamedEntityKey = 'customFormats' | 'qualityProfiles' | 'regularExpressions' | 'delayProfiles';
 type ArrEntityKey = 'naming' | 'mediaSettings' | 'qualityDefinitions';

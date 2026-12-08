@@ -2,7 +2,7 @@
 // by compile:pcd) and resolves it for display. The folder is optional: when
 // the pipeline ran with --no-history every entity simply has no history.
 
-import type { CompiledDatabase, EntityHistory } from '$lib/types/pcd';
+import type { CompiledDatabase, EntityHistory } from '#lib/types/pcd.ts';
 import { commitUrl, entityHref, shortHash, type EntityHistoryItem } from './history.js';
 import { presentChange, type PresentContext } from './history-view.js';
 

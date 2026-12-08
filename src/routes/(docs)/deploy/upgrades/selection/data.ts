@@ -1,4 +1,4 @@
-import type { MarkdownColumn } from '$lib/shared/utils/llm/components.js';
+import type { MarkdownColumn } from '#lib/shared/utils/llm/components.js';
 
 type SelectorInfo = {
 	selector: string;

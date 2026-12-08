@@ -8,7 +8,7 @@ import type {
 	QualityDefinitionConfig,
 	QualityProfile,
 	RegularExpression
-} from '$lib/types/pcd';
+} from '#lib/types/pcd.ts';
 import { BASELINE_ELO, type SearchEntry } from './types.js';
 
 // Entry builders for PCD entities. Blurbs are display text and searchable

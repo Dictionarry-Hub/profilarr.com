@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { onMount, type Snippet } from 'svelte';
-	import Button from '$lib/client/ui/button/Button.svelte';
-	import CodeBlock from '$lib/client/ui/markdown/code/CodeBlock.svelte';
+	import Button from '#lib/client/ui/button/Button.svelte';
+	import CodeBlock from '#lib/client/ui/markdown/code/CodeBlock.svelte';
 
 	interface Props {
 		yamlPath: string;

@@ -15,21 +15,21 @@
 		Users
 	} from '@lucide/svelte';
 	import type { Component } from 'svelte';
-	import EntityHistory from '$lib/client/pcd/EntityHistory.svelte';
-	import EntityView from '$lib/client/pcd/EntityView.svelte';
-	import AdaptiveList from '$lib/client/ui/adaptive-list/AdaptiveList.svelte';
-	import Badge from '$lib/client/ui/badge/Badge.svelte';
-	import PageActionsMenu from '$lib/client/ui/page-actions/PageActionsMenu.svelte';
-	import type { PageFormatAction } from '$lib/client/ui/page-actions/types';
-	import PageHeader from '$lib/client/ui/header/PageHeader.svelte';
-	import type { Column } from '$lib/client/ui/table/types';
-	import SEO from '$lib/client/ui/utils/SEO.svelte';
-	import { formatConditionType, formatConditionValue } from '$lib/shared/utils/pcd/format';
+	import EntityHistory from '#lib/client/pcd/EntityHistory.svelte';
+	import EntityView from '#lib/client/pcd/EntityView.svelte';
+	import AdaptiveList from '#lib/client/ui/adaptive-list/AdaptiveList.svelte';
+	import Badge from '#lib/client/ui/badge/Badge.svelte';
+	import PageActionsMenu from '#lib/client/ui/page-actions/PageActionsMenu.svelte';
+	import type { PageFormatAction } from '#lib/client/ui/page-actions/types.ts';
+	import PageHeader from '#lib/client/ui/header/PageHeader.svelte';
+	import type { Column } from '#lib/client/ui/table/types.ts';
+	import SEO from '#lib/client/ui/utils/SEO.svelte';
+	import { formatConditionType, formatConditionValue } from '#lib/shared/utils/pcd/format.ts';
 	import {
 		formatProfileScore,
 		type QualityProfileReference
-	} from '$lib/shared/utils/pcd/references';
-	import type { ConditionType } from '$lib/types/pcd';
+	} from '#lib/shared/utils/pcd/references.ts';
+	import type { ConditionType } from '#lib/types/pcd.ts';
 
 	let { data } = $props();
 	const format = $derived(data.format);

@@ -1,6 +1,6 @@
 import type { LayoutServerLoad } from './$types';
-import { docNext } from '$lib/shared/utils/llm/docs.js';
-import { docSource, docsIndex, findDoc } from '$lib/server/docs';
+import { docNext } from '#lib/shared/utils/llm/docs.js';
+import { docSource, docsIndex, findDoc } from '#lib/server/docs.ts';
 
 // Resolves the current page's `next` frontmatter into links for the page
 // footer, and its edit link and last-updated date. The load reads the URL, so

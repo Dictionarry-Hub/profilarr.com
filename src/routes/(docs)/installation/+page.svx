@@ -12,10 +12,10 @@ keywords:
 ---
 
 <script>
-	import AdaptiveList from '$lib/client/ui/adaptive-list/AdaptiveList.svelte';
-	import Badge from '$lib/client/ui/badge/Badge.svelte';
-	import Callout from '$lib/client/ui/callout/Callout.svelte';
-	import CodeBlock from '$lib/client/ui/markdown/code/CodeBlock.svelte';
+	import AdaptiveList from '#lib/client/ui/adaptive-list/AdaptiveList.svelte';
+	import Badge from '#lib/client/ui/badge/Badge.svelte';
+	import Callout from '#lib/client/ui/callout/Callout.svelte';
+	import CodeBlock from '#lib/client/ui/markdown/code/CodeBlock.svelte';
 	import {
 		methods,
 		methodColumns,

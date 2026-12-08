@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
 import type { EntryGenerator, RequestHandler } from './$types';
-import { pcdDatabaseEntries, pcdNavDatabase } from '$lib/shared/utils/pcd/prerender.js';
+import { pcdDatabaseEntries, pcdNavDatabase } from '#lib/shared/utils/pcd/prerender.js';
 
 // Sidebar entity names for one database. Fetched by the root layout at view
 // time rather than baked into every prerendered page: the list is 10 KB or

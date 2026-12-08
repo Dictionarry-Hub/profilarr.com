@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import SEO from '$lib/client/ui/utils/SEO.svelte';
-	import PageActionsMenu from '$lib/client/ui/page-actions/PageActionsMenu.svelte';
-	import PageHeader from '$lib/client/ui/header/PageHeader.svelte';
-	import PageFooter from '$lib/client/ui/footer/PageFooter.svelte';
-	import Author from '$lib/client/ui/author/Author.svelte';
-	import DateTime from '$lib/client/ui/datetime/DateTime.svelte';
+	import SEO from '#lib/client/ui/utils/SEO.svelte';
+	import PageActionsMenu from '#lib/client/ui/page-actions/PageActionsMenu.svelte';
+	import PageHeader from '#lib/client/ui/header/PageHeader.svelte';
+	import PageFooter from '#lib/client/ui/footer/PageFooter.svelte';
+	import Author from '#lib/client/ui/author/Author.svelte';
+	import DateTime from '#lib/client/ui/datetime/DateTime.svelte';
 	import {
 		docFullTitle,
 		docGroupMarkdownPath,
@@ -14,8 +14,8 @@
 		type DocLink,
 		type DocNavNode,
 		type DocSource
-	} from '$lib/shared/utils/llm/docs.js';
-	import { markdownPath } from '$lib/shared/utils/llm/md.js';
+	} from '#lib/shared/utils/llm/docs.js';
+	import { markdownPath } from '#lib/shared/utils/llm/md.js';
 	import type { Snippet } from 'svelte';
 
 	interface Props {

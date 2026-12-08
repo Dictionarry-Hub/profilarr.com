@@ -1,4 +1,4 @@
-import type { ApiSpec, ApiTag, ApiEndpoint } from '$lib/types/api';
+import type { ApiSpec, ApiTag, ApiEndpoint } from '#lib/types/api.ts';
 import { SITE_URL } from './site.js';
 import { join, fence } from './md.js';
 

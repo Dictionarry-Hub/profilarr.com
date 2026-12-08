@@ -1,7 +1,7 @@
 import { error } from '@sveltejs/kit';
 import type { EntryGenerator, RequestHandler } from './$types';
-import { loadApiSpec } from '$lib/shared/utils/openapi/index.js';
-import { endpointToMarkdown, operationSlug } from '$lib/shared/utils/llm/index.js';
+import { loadApiSpec } from '#lib/shared/utils/openapi/index.js';
+import { endpointToMarkdown, operationSlug } from '#lib/shared/utils/llm/index.js';
 
 export const prerender = true;
 

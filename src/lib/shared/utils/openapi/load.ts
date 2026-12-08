@@ -1,4 +1,4 @@
-import type { ApiSpec } from '$lib/types/api';
+import type { ApiSpec } from '#lib/types/api.ts';
 import { parseOpenApiSpec } from './parse.js';
 
 let cached: Promise<ApiSpec> | null = null;
@@ -8,6 +8,6 @@ let cached: Promise<ApiSpec> | null = null;
  * and every markdown artifact route call this during the same prerender pass.
  */
 export function loadApiSpec(): Promise<ApiSpec> {
-	cached ??= import('$lib/data/api/v1.json').then((module) => parseOpenApiSpec(module.default));
+	cached ??= import('#lib/data/api/v1.json').then((module) => parseOpenApiSpec(module.default));
 	return cached;
 }

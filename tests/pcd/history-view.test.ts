@@ -5,8 +5,8 @@ import {
 	presentChange,
 	type PresentContext,
 	type SummaryPart
-} from '$lib/shared/utils/pcd/history-view';
-import type { Condition, EntityChange } from '$lib/types/pcd';
+} from '#lib/shared/utils/pcd/history-view.ts';
+import type { Condition, EntityChange } from '#lib/types/pcd.ts';
 
 const ctx: PresentContext = {
 	database: 'dictionarry',

@@ -1,7 +1,7 @@
 <script
 	lang="ts"
 	generics="T">
-	import Button from '$lib/client/ui/button/Button.svelte';
+	import Button from '#lib/client/ui/button/Button.svelte';
 	import { ChevronLeft, ChevronRight } from '@lucide/svelte';
 	import type { Snippet } from 'svelte';
 

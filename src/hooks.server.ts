@@ -1,6 +1,6 @@
-import type { Handle } from '@sveltejs/kit';
-import { absoluteLinks, withIndexFooter } from '$lib/shared/utils/llm/md.js';
-import { SITE_URL } from '$lib/shared/utils/llm/site.js';
+import type { Handle } from '@sveltejs/kit/hooks';
+import { absoluteLinks, withIndexFooter } from '#lib/shared/utils/llm/md.js';
+import { SITE_URL } from '#lib/shared/utils/llm/site.js';
 
 // Every Markdown artifact gets full URLs for its site-relative links and ends
 // with a link to /llms.txt. Doing it here covers every .md route, current and

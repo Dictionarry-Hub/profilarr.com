@@ -3,14 +3,14 @@
 	generics="T extends Record<string, unknown>">
 	import { page } from '$app/state';
 	import { onMount } from 'svelte';
-	import SEO from '$lib/client/ui/utils/SEO.svelte';
-	import PageHeader from '$lib/client/ui/header/PageHeader.svelte';
-	import PageActionsMenu from '$lib/client/ui/page-actions/PageActionsMenu.svelte';
-	import AdaptiveList from '$lib/client/ui/adaptive-list/AdaptiveList.svelte';
-	import Carousel from '$lib/client/ui/carousel/Carousel.svelte';
-	import Card from '$lib/client/ui/card/Card.svelte';
+	import SEO from '#lib/client/ui/utils/SEO.svelte';
+	import PageHeader from '#lib/client/ui/header/PageHeader.svelte';
+	import PageActionsMenu from '#lib/client/ui/page-actions/PageActionsMenu.svelte';
+	import AdaptiveList from '#lib/client/ui/adaptive-list/AdaptiveList.svelte';
+	import Carousel from '#lib/client/ui/carousel/Carousel.svelte';
+	import Card from '#lib/client/ui/card/Card.svelte';
 	import type { Snippet } from 'svelte';
-	import type { Column } from '$lib/client/ui/table/types';
+	import type { Column } from '#lib/client/ui/table/types.ts';
 	import type { ListGroup } from './types';
 
 	interface Props {

@@ -1,4 +1,4 @@
-import { BASELINE_ELO, type SearchEntry } from '$lib/shared/utils/search/types';
+import { BASELINE_ELO, type SearchEntry } from '#lib/shared/utils/search/types.ts';
 import { SEARCH } from './constants.js';
 import { damerauLevenshtein } from './distance.js';
 import { termKey, tokenize } from './normalize.js';

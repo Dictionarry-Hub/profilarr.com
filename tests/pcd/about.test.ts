@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { renderAbout } from '$lib/shared/utils/pcd/about';
+import { renderAbout } from '#lib/shared/utils/pcd/about.ts';
 
 describe('renderAbout', () => {
 	it('points relative links and images into the repo on GitHub', () => {

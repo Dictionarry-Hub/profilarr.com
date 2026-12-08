@@ -1,6 +1,6 @@
 <script lang="ts">
-	import ListPage from '$lib/client/ui/list-page/ListPage.svelte';
-	import Badge from '$lib/client/ui/badge/Badge.svelte';
+	import ListPage from '#lib/client/ui/list-page/ListPage.svelte';
+	import Badge from '#lib/client/ui/badge/Badge.svelte';
 
 	let { data } = $props();
 </script>

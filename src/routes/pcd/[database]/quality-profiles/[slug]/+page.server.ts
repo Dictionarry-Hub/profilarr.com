@@ -1,10 +1,10 @@
 import { error } from '@sveltejs/kit';
 import { marked } from 'marked';
-import { profileCustomFormatScores } from '$lib/shared/utils/pcd/references';
-import { pcdNamedEntityEntries } from '$lib/shared/utils/pcd/prerender.js';
-import { entityHistory } from '$lib/shared/utils/pcd/history-data';
-import { slugify } from '$lib/shared/utils/slug';
-import type { CompiledDatabase } from '$lib/types/pcd';
+import { profileCustomFormatScores } from '#lib/shared/utils/pcd/references.ts';
+import { pcdNamedEntityEntries } from '#lib/shared/utils/pcd/prerender.js';
+import { entityHistory } from '#lib/shared/utils/pcd/history-data.ts';
+import { slugify } from '#lib/shared/utils/slug.ts';
+import type { CompiledDatabase } from '#lib/types/pcd.ts';
 import type { EntryGenerator, PageServerLoad } from './$types';
 
 export const entries: EntryGenerator = () => pcdNamedEntityEntries('qualityProfiles');
@@ -14,7 +14,7 @@ export const load: PageServerLoad = async ({ params }) => {
 
 	let data: CompiledDatabase;
 	try {
-		const module = await import(`$lib/data/pcd/${database}.json`);
+		const module = await import(`#lib/data/pcd/${database}.json`);
 		data = module.default as CompiledDatabase;
 	} catch {
 		error(404, 'Database not found');

@@ -23,7 +23,7 @@ This guide covers how to submit changes. For the branching model and deployment,
 | Tool                           | Version | Description               |
 | ------------------------------ | ------- | ------------------------- |
 | [Git](https://git-scm.com/)    | 2.x+    | Version control           |
-| [Node.js](https://nodejs.org/) | 22.13+  | Runtime for build tooling |
+| [Node.js](https://nodejs.org/) | 22.17+  | Runtime for build tooling |
 | [pnpm](https://pnpm.io/)       | 11+     | Package manager           |
 
 ```bash

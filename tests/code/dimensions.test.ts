@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { geometry, shapeAt } from '$lib/client/ui/markdown/dimensions/geometry';
+import { geometry, shapeAt } from '#lib/client/ui/markdown/dimensions/geometry.ts';
 
 describe('Dimensions geometry', () => {
 	it('starts stage 1 as a single dot', () => {

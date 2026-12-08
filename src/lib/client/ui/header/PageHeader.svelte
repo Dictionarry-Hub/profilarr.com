@@ -1,5 +1,5 @@
 <script lang="ts">
-	import Badge from '$lib/client/ui/badge/Badge.svelte';
+	import Badge from '#lib/client/ui/badge/Badge.svelte';
 	import type { Snippet } from 'svelte';
 
 	interface Props {

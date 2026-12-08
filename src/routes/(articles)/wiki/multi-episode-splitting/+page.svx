@@ -12,7 +12,7 @@ tags:
 ---
 
 <script>
-	import Video from '$lib/client/ui/markdown/video/Video.svelte';
+	import Video from '#lib/client/ui/markdown/video/Video.svelte';
 </script>
 
 Multi-episode files are annoying.

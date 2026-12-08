@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { SITE_URL } from '$lib/shared/utils/llm/site.js';
-	import { isIndexable } from '$lib/shared/utils/seo/indexing.js';
+	import { SITE_URL } from '#lib/shared/utils/llm/site.js';
+	import { isIndexable } from '#lib/shared/utils/seo/indexing.js';
 
 	const SITE_NAME = 'Profilarr';
 	const DEFAULT_DESCRIPTION = 'Configuration management platform for Radarr and Sonarr.';

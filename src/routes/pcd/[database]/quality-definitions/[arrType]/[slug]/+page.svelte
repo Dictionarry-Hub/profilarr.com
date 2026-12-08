@@ -1,23 +1,23 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
-	import EntityHistory from '$lib/client/pcd/EntityHistory.svelte';
-	import EntityView from '$lib/client/pcd/EntityView.svelte';
-	import AdaptiveList from '$lib/client/ui/adaptive-list/AdaptiveList.svelte';
-	import Badge from '$lib/client/ui/badge/Badge.svelte';
-	import DropdownSelect from '$lib/client/ui/dropdown/DropdownSelect.svelte';
-	import PageHeader from '$lib/client/ui/header/PageHeader.svelte';
-	import PageActionsMenu from '$lib/client/ui/page-actions/PageActionsMenu.svelte';
-	import type { PageFormatAction } from '$lib/client/ui/page-actions/types';
-	import SEO from '$lib/client/ui/utils/SEO.svelte';
+	import EntityHistory from '#lib/client/pcd/EntityHistory.svelte';
+	import EntityView from '#lib/client/pcd/EntityView.svelte';
+	import AdaptiveList from '#lib/client/ui/adaptive-list/AdaptiveList.svelte';
+	import Badge from '#lib/client/ui/badge/Badge.svelte';
+	import DropdownSelect from '#lib/client/ui/dropdown/DropdownSelect.svelte';
+	import PageHeader from '#lib/client/ui/header/PageHeader.svelte';
+	import PageActionsMenu from '#lib/client/ui/page-actions/PageActionsMenu.svelte';
+	import type { PageFormatAction } from '#lib/client/ui/page-actions/types.ts';
+	import SEO from '#lib/client/ui/utils/SEO.svelte';
 	import {
 		TIER_SIZE_UNIT_LABELS,
 		formatTierSize,
 		formatTierMaxSize,
 		type TierSizeUnit
-	} from '$lib/shared/utils/pcd/format';
-	import { tierSizeUnit } from '$lib/client/pcd/tier-size-unit.svelte';
-	import type { Column } from '$lib/client/ui/table/types';
+	} from '#lib/shared/utils/pcd/format.ts';
+	import { tierSizeUnit } from '#lib/client/pcd/tier-size-unit.svelte.ts';
+	import type { Column } from '#lib/client/ui/table/types.ts';
 
 	let { data } = $props();
 	const config = $derived(data.config);

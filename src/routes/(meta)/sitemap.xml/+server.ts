@@ -1,7 +1,7 @@
 import type { RequestHandler } from './$types';
-import { SITE_URL } from '$lib/shared/utils/llm/site.js';
-import { renderSitemap, sitemapEntries, type ArticleLike } from '$lib/shared/utils/seo/sitemap.js';
-import { docSlugFromPath } from '$lib/shared/utils/llm/docs.js';
+import { SITE_URL } from '#lib/shared/utils/llm/site.js';
+import { renderSitemap, sitemapEntries, type ArticleLike } from '#lib/shared/utils/seo/sitemap.js';
+import { docSlugFromPath } from '#lib/shared/utils/llm/docs.js';
 
 export const prerender = true;
 

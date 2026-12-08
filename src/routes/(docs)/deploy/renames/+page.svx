@@ -8,8 +8,8 @@ next: [monitoring]
 ---
 
 <script>
-	import Callout from '$lib/client/ui/callout/Callout.svelte';
-	import ThemeImage from '$lib/client/ui/markdown/image/ThemeImage.svelte';
+	import Callout from '#lib/client/ui/callout/Callout.svelte';
+	import ThemeImage from '#lib/client/ui/markdown/image/ThemeImage.svelte';
 </script>
 
 Profilarr's automatic renames keep your existing library's file and folder names up to date as metadata and naming formats change. You might have added a movie as `Untitled The Batman Sequel (2027)`, only for it to become `The Batman Part II (2028)` while its folder kept the old name. Rather than having to find and rename those items yourself, you can schedule Profilarr to do it for you.

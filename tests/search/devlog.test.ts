@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildDevLogEntry } from '$lib/shared/utils/search/devlog';
+import { buildDevLogEntry } from '#lib/shared/utils/search/devlog.ts';
 
 describe('buildDevLogEntry', () => {
 	it('passes the frontmatter blurb through and routes tags to keywords', () => {

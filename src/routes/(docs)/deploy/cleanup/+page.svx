@@ -8,8 +8,8 @@ next: [deploy/upgrades, deploy/sync]
 ---
 
 <script>
-	import Callout from '$lib/client/ui/callout/Callout.svelte';
-	import ThemeImage from '$lib/client/ui/markdown/image/ThemeImage.svelte';
+	import Callout from '#lib/client/ui/callout/Callout.svelte';
+	import ThemeImage from '#lib/client/ui/markdown/image/ThemeImage.svelte';
 </script>
 
 Changing your sync selections can leave old quality profiles and custom formats behind in Radarr or Sonarr. Cleanup removes those configurations, keeping the profiles you've selected and the custom formats they use. Configurations you added by hand are removed too if your sync selections don't use them. Cleanup also removes movies or series the Arr reports as removed from TMDB or TVDB.

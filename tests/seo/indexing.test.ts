@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isIndexable } from '$lib/shared/utils/seo/indexing';
+import { isIndexable } from '#lib/shared/utils/seo/indexing.ts';
 
 describe('isIndexable', () => {
 	it('indexes pages outside the PCD browser', () => {

@@ -17,7 +17,7 @@ next:
 ---
 
 <script>
-	import Screenshots from '$lib/client/ui/markdown/screenshots/Screenshots.svelte';
+	import Screenshots from '#lib/client/ui/markdown/screenshots/Screenshots.svelte';
 	import { screenshots } from './data';
 </script>
 

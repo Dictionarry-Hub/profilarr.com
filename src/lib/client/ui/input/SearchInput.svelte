@@ -1,11 +1,11 @@
 <script lang="ts">
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	import { Search, X } from '@lucide/svelte';
 	import { untrack, type Snippet } from 'svelte';
-	import Button from '$lib/client/ui/button/Button.svelte';
-	import Dialog from '$lib/client/ui/dialog/Dialog.svelte';
-	import Kbd from '$lib/client/ui/kbd/Kbd.svelte';
-	import Tooltip from '$lib/client/ui/tooltip/Tooltip.svelte';
+	import Button from '#lib/client/ui/button/Button.svelte';
+	import Dialog from '#lib/client/ui/dialog/Dialog.svelte';
+	import Kbd from '#lib/client/ui/kbd/Kbd.svelte';
+	import Tooltip from '#lib/client/ui/tooltip/Tooltip.svelte';
 
 	interface Props {
 		value: string;
@@ -244,9 +244,8 @@
 					class="min-w-24 flex-1 cursor-pointer truncate text-left {value
 						? 'text-text'
 						: 'text-text-muted'}"
-					onclick={() => (open = true)}>
-					{value || placeholder}
-				</button>
+					onclick={() => (open = true)}>{value || placeholder}</button>
+
 				{@render trailing()}
 			</div>
 		{/if}
@@ -283,6 +282,7 @@
 						aria-label={label ?? placeholder}
 						class="min-w-32 flex-1 bg-transparent text-base text-text outline-none placeholder:text-text-muted"
 						{onkeydown} />
+
 					{#if value || clearable}
 						<Button
 							type="button"

@@ -1,9 +1,9 @@
 import { error } from '@sveltejs/kit';
 import type { EntryGenerator, RequestHandler } from './$types';
-import { entityHistory } from '$lib/shared/utils/pcd/history-data';
-import { slugify } from '$lib/shared/utils/slug';
-import { qualityDefinitionsToMarkdown } from '$lib/shared/utils/llm/index.js';
-import type { CompiledDatabase } from '$lib/types/pcd';
+import { entityHistory } from '#lib/shared/utils/pcd/history-data.ts';
+import { slugify } from '#lib/shared/utils/slug.ts';
+import { qualityDefinitionsToMarkdown } from '#lib/shared/utils/llm/index.js';
+import type { CompiledDatabase } from '#lib/types/pcd.ts';
 
 export const prerender = true;
 
