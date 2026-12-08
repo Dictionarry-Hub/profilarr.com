@@ -2,7 +2,82 @@
 layout: docs
 title: Sync
 blurb: Pushing your configurations to Radarr and Sonarr.
+author: https://github.com/santiagosayshey
 order: 2
+next: [deploy/drift, deploy/cleanup, deploy/upgrades, deploy/renames]
 ---
 
-TODO: Pushing configuration to an instance. Covers the three sync sections (quality profiles, delay profiles, and media management), picking what each one syncs, the manual, on pull, and scheduled triggers, ordering databases by priority when profiles come from more than one, why adding an instance applies a default delay profile (without a delay, the Arr grabs the first matching release, often a poorly tagged early WEB-DL, then re-downloads every upgrade that follows), why media management and a delay profile must be saved before quality profiles can sync (a profile's custom formats and scores are tuned to specific naming, file size tiers, and protocol delays, and without them matching, scoring, and renaming break in ways that are hard to spot), and the prompt to sync after saving an entity. Also covers instances that keep size limits on each quality profile instead of in the global quality definitions (Sonarr v5, labelled Experimental): Profilarr detects the API version itself, the quality definitions pick moves from Media Management into Quality Profiles as the default every synced profile takes, each synced profile can choose its own definitions config from the same database, the Media Management sync skips quality definitions there, and pushing a definitions config from its editor re-pushes the profiles that use it. Notes that editing such a profile by hand in Sonarr can rewrite sizes above its slider range.
+<script>
+	import Callout from '#lib/client/ui/callout/Callout.svelte';
+	import ThemeImage from '#lib/client/ui/markdown/image/ThemeImage.svelte';
+</script>
+
+Each Arr instance has a **Sync** tab where you pick which configurations to push to and when.
+
+<ThemeImage
+	light="/images/docs_sync[style=light].png"
+	dark="/images/docs_sync[style=dark].png"
+	alt="The Sync tab for the Movies Radarr instance, showing Media Management with Dictionarry Radarr configs selected, Delay Profiles with Small Delay selected, and Quality Profiles with Dictionarry at Priority #1 (1080p Quality selected) and TRaSH Guides at Priority #2, each with green sync progress indicators and On Pull triggers."
+	border />
+
+## Sync Sections
+
+The Sync tab is split into three sections, configured from top to bottom. Each section saves and syncs on its own.
+
+- **Media Management** sets naming, quality definitions (file size tiers), and media settings. Pick one configuration for each from any linked database.
+- **Delay Profiles** sets the instance's default delay profile. You pick one delay profile across your databases; turning one on turns any previous selection off.
+- **Quality Profiles** lets you toggle any number of quality profiles across one or more databases.
+
+<Callout type="info">
+
+You don't need to sync custom formats separately. Profilarr automatically syncs every custom format that your selected quality profiles use.
+
+</Callout>
+
+You have to save Media Management and a Delay Profile before Profilarr lets you save Quality Profiles. A profile's custom formats and scores are tuned to specific naming, file size tiers, and protocol delays. Without those settings in place, matching, scoring, and renaming can break in ways that are hard to spot.
+
+When you add a new Arr instance, Profilarr also applies a default delay profile right away unless you disable Apply Default Delay Profile under **Settings > General**.
+
+## Triggers
+
+Each section has its own trigger, along with **Save** and **Sync** buttons. Save your selections first, then click **Sync** to push them immediately.
+
+- **Manual** only pushes when you click **Sync**.
+- **On Pull** pushes automatically whenever a linked database pulls an update from upstream.
+- **Schedule** pushes on a timetable using a cron expression, with at least ten minutes between runs. See [Jobs](/monitoring/jobs#scheduling) for how schedules work.
+
+If [drift detection](/deploy/drift) is enabled, each section's header shows how many selected items in the Arr match Profilarr.
+
+## Multiple Databases
+
+You can sync quality profiles from more than one database to the same Arr instance. When two databases share a profile or custom format name, database priority decides which version wins.
+
+Drag the database cards in the Quality Profiles section to change their order (or use the up and down buttons on smaller screens). `Priority #1` at the top has the highest priority and overwrites matching names from lower-priority databases.
+
+For example, suppose you sync a quality profile from Dictionarry (`Priority #1`) and another from TRaSH Guides (`Priority #2`), and both use a custom format named `3D`. Because Dictionarry is higher in the list, Profilarr pushes Dictionarry's `3D` custom format instead of TRaSH Guides' version. Both profiles still sync, and both use Dictionarry's `3D` format in the Arr.
+
+See [Drift](/deploy/drift#multiple-databases) for how duplicate names show up in drift results.
+
+## Syncing After Edits
+
+When you edit and save an entity in Profilarr, such as a quality profile, custom format, regular expression, or media management config, Profilarr checks which Arr instances use it and prompts you to sync them right away. If you'd rather handle syncs manually or on a schedule, turn off Prompt to Sync Changes under **Settings > General**.
+
+## Arr-Specific Behavior
+
+Radarr and Sonarr don't expose identical APIs across every version. Because Profilarr [detects each instance's version](/deploy/arr-instances#version-detection) automatically, the Sync tab adjusts when an instance handles a setting differently.
+
+### Per-Profile Quality Definitions
+
+Some Arr versions store file size limits on each quality profile instead of in a global quality definitions list (today this applies to Sonarr v5, labelled `Experimental`). On those instances, Quality Definitions moves out of Media Management and into the Quality Profiles section as a Global Quality Definition default, and each selected profile gets its own dropdown underneath its toggle to override it from the same database. Pushing a quality definitions config from its editor re-pushes every synced profile that uses it.
+
+<ThemeImage
+	light="/images/docs_sync_per_profile_sizes[style=light].png"
+	dark="/images/docs_sync_per_profile_sizes[style=dark].png"
+	alt="The Sync tab for the TV Sonarr v5 instance, showing Media Management with only Naming and Media Settings, Delay Profiles, and Quality Profiles where each profile tile has its own quality definition dropdown set to Global underneath its toggle."
+	border />
+
+<Callout type="warning">
+
+If you edit a synced quality profile by hand in Sonarr v5, Sonarr can rewrite size limits that sit above its UI slider range. Re-sync from Profilarr to restore the configured sizes.
+
+</Callout>
