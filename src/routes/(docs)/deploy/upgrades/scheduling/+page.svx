@@ -8,8 +8,8 @@ next: [deploy/renames]
 ---
 
 <script>
-	import AdaptiveList from '$lib/client/ui/adaptive-list/AdaptiveList.svelte';
-	import Callout from '$lib/client/ui/callout/Callout.svelte';
+	import AdaptiveList from '#lib/client/ui/adaptive-list/AdaptiveList.svelte';
+	import Callout from '#lib/client/ui/callout/Callout.svelte';
 	import { filterModes, filterModeColumns } from './data';
 </script>
 

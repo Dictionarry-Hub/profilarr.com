@@ -8,7 +8,7 @@ next: [sponsor]
 ---
 
 <script>
-	import CodeBlock from '$lib/client/ui/markdown/code/CodeBlock.svelte';
+	import CodeBlock from '#lib/client/ui/markdown/code/CodeBlock.svelte';
 	import { devSetup } from './data';
 </script>
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { llmsTxt } from '$lib/shared/utils/llm/llms';
-import { absoluteLinks, withIndexFooter } from '$lib/shared/utils/llm/md';
-import type { CompiledDatabase, QualityProfile } from '$lib/types/pcd';
+import { llmsTxt } from '#lib/shared/utils/llm/llms.ts';
+import { absoluteLinks, withIndexFooter } from '#lib/shared/utils/llm/md.ts';
+import type { CompiledDatabase, QualityProfile } from '#lib/types/pcd.ts';
 
 function qualityProfile(name: string, tags: string[]): QualityProfile {
 	return {

@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { buildDocEntry, buildDocSectionEntries, docHeadings } from '$lib/shared/utils/search/docs';
+import {
+	buildDocEntry,
+	buildDocSectionEntries,
+	docHeadings
+} from '#lib/shared/utils/search/docs.ts';
 
 describe('buildDocEntry', () => {
 	it('passes the frontmatter blurb through and tags the entry as docs', () => {

@@ -9,10 +9,10 @@ next: [deploy/upgrades/quick-start, deploy/upgrades/filtering]
 ---
 
 <script>
-	import Screenshots from '$lib/client/ui/markdown/screenshots/Screenshots.svelte';
-	import Callout from '$lib/client/ui/callout/Callout.svelte';
-	import ThemeImage from '$lib/client/ui/markdown/image/ThemeImage.svelte';
-	import AdaptiveList from '$lib/client/ui/adaptive-list/AdaptiveList.svelte';
+	import Screenshots from '#lib/client/ui/markdown/screenshots/Screenshots.svelte';
+	import Callout from '#lib/client/ui/callout/Callout.svelte';
+	import ThemeImage from '#lib/client/ui/markdown/image/ThemeImage.svelte';
+	import AdaptiveList from '#lib/client/ui/adaptive-list/AdaptiveList.svelte';
 	import { radarrScreens, profilarrScreens, concepts, conceptColumns } from './data';
 </script>
 

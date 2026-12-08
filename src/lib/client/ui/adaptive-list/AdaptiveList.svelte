@@ -1,10 +1,10 @@
 <script
 	lang="ts"
 	generics="T extends Record<string, unknown>">
-	import Card from '$lib/client/ui/card/Card.svelte';
-	import Table from '$lib/client/ui/table/Table.svelte';
+	import Card from '#lib/client/ui/card/Card.svelte';
+	import Table from '#lib/client/ui/table/Table.svelte';
 	import type { Snippet } from 'svelte';
-	import type { Column } from '$lib/client/ui/table/types';
+	import type { Column } from '#lib/client/ui/table/types.ts';
 
 	interface Props {
 		data: T[];

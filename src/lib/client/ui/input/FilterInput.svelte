@@ -3,10 +3,10 @@
 	generics="T">
 	import { X } from '@lucide/svelte';
 	import type { Snippet } from 'svelte';
-	import Badge from '$lib/client/ui/badge/Badge.svelte';
-	import Dropdown from '$lib/client/ui/dropdown/Dropdown.svelte';
-	import Kbd from '$lib/client/ui/kbd/Kbd.svelte';
-	import Tooltip from '$lib/client/ui/tooltip/Tooltip.svelte';
+	import Badge from '#lib/client/ui/badge/Badge.svelte';
+	import Dropdown from '#lib/client/ui/dropdown/Dropdown.svelte';
+	import Kbd from '#lib/client/ui/kbd/Kbd.svelte';
+	import Tooltip from '#lib/client/ui/tooltip/Tooltip.svelte';
 	import {
 		commitInput,
 		describeRule,
@@ -19,7 +19,7 @@
 		type FilterField,
 		type FilterRule,
 		type FilterSuggestion
-	} from '$lib/shared/utils/filter/rules';
+	} from '#lib/shared/utils/filter/rules.ts';
 	import SearchInput from './SearchInput.svelte';
 
 	interface Props {

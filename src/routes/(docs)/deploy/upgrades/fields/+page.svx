@@ -8,7 +8,7 @@ next: [deploy/upgrades/selection]
 ---
 
 <script>
-	import AdaptiveList from '$lib/client/ui/adaptive-list/AdaptiveList.svelte';
+	import AdaptiveList from '#lib/client/ui/adaptive-list/AdaptiveList.svelte';
 	import { sharedFields, radarrFields, sonarrFields, fieldColumns } from './data';
 </script>
 

@@ -8,11 +8,11 @@ next: [deploy, deploy/upgrades]
 ---
 
 <script>
-	import AdaptiveList from '$lib/client/ui/adaptive-list/AdaptiveList.svelte';
-	import Callout from '$lib/client/ui/callout/Callout.svelte';
-	import InlineIcon from '$lib/client/ui/markdown/icon/InlineIcon.svelte';
-	import Screenshots from '$lib/client/ui/markdown/screenshots/Screenshots.svelte';
-	import ThemeImage from '$lib/client/ui/markdown/image/ThemeImage.svelte';
+	import AdaptiveList from '#lib/client/ui/adaptive-list/AdaptiveList.svelte';
+	import Callout from '#lib/client/ui/callout/Callout.svelte';
+	import InlineIcon from '#lib/client/ui/markdown/icon/InlineIcon.svelte';
+	import Screenshots from '#lib/client/ui/markdown/screenshots/Screenshots.svelte';
+	import ThemeImage from '#lib/client/ui/markdown/image/ThemeImage.svelte';
 	import { profileScores, releaseSources, releaseSourceColumns } from './data';
 </script>
 

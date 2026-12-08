@@ -8,7 +8,7 @@ import {
 	buildQualityDefinitionsEntry,
 	buildQualityProfileEntry,
 	buildRegularExpressionEntry
-} from '$lib/shared/utils/search/pcd';
+} from '#lib/shared/utils/search/pcd.ts';
 import type {
 	CompiledDatabase,
 	CustomFormat,
@@ -18,7 +18,7 @@ import type {
 	QualityDefinitionConfig,
 	QualityProfile,
 	RegularExpression
-} from '$lib/types/pcd';
+} from '#lib/types/pcd.ts';
 
 function qualityProfile(overrides: Partial<QualityProfile> = {}): QualityProfile {
 	return {

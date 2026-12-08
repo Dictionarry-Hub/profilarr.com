@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
-import { qualityProfileToMarkdown } from '$lib/shared/utils/llm/pcd';
-import { qualityProfileToYaml } from '$lib/shared/utils/yaml/pcd';
-import type { CompiledDatabase, CustomFormat, QualityProfile } from '$lib/types/pcd';
+import { qualityProfileToMarkdown } from '#lib/shared/utils/llm/pcd.ts';
+import { qualityProfileToYaml } from '#lib/shared/utils/yaml/pcd.ts';
+import type { CompiledDatabase, CustomFormat, QualityProfile } from '#lib/types/pcd.ts';
 
 function customFormat(name: string): CustomFormat {
 	return {

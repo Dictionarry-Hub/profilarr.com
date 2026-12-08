@@ -6,7 +6,7 @@ import {
 	markdownTable,
 	markdownTree,
 	mediaToMarkdown
-} from '$lib/shared/utils/llm/components';
+} from '#lib/shared/utils/llm/components.ts';
 
 type Row = { name: string; note: string; flag?: boolean };
 

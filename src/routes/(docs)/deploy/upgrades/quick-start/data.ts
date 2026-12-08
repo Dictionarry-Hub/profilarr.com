@@ -1,4 +1,4 @@
-import type { Column } from '$lib/client/ui/table/types';
+import type { Column } from '#lib/client/ui/table/types.ts';
 
 type FilterExample = {
 	title: string;

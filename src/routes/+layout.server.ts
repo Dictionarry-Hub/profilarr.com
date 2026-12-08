@@ -1,4 +1,4 @@
-import type { PcdNavIndex } from '$lib/types/pcd';
+import type { PcdNavIndex } from '#lib/types/pcd.ts';
 import {
 	docIndexEntry,
 	docPath,
@@ -6,7 +6,7 @@ import {
 	type DocIndexEntry,
 	type DocMeta,
 	type DocNode
-} from '$lib/shared/utils/llm/docs.js';
+} from '#lib/shared/utils/llm/docs.js';
 
 export const prerender = true;
 

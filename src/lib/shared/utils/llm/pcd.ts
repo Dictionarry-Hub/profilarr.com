@@ -7,9 +7,9 @@ import type {
 	QualityDefinitionConfig,
 	QualityProfile,
 	RegularExpression
-} from '$lib/types/pcd';
-import { slugify } from '$lib/shared/utils/slug';
-import { sortConditions } from '$lib/shared/utils/pcd/conditions';
+} from '#lib/types/pcd.ts';
+import { slugify } from '#lib/shared/utils/slug.ts';
+import { sortConditions } from '#lib/shared/utils/pcd/conditions.ts';
 import {
 	customFormatProfileReferences,
 	formatProfileScore,
@@ -18,7 +18,7 @@ import {
 	sortProfileScores,
 	type QualityProfileReference,
 	type RegularExpressionReference
-} from '$lib/shared/utils/pcd/references';
+} from '#lib/shared/utils/pcd/references.ts';
 import {
 	NAMING_FORMAT_LABELS,
 	COLON_REPLACEMENT_LABELS,
@@ -31,8 +31,8 @@ import {
 	formatConditionType,
 	formatConditionArrType,
 	formatConditionValue
-} from '$lib/shared/utils/pcd/format';
-import { formatHistoryKind, type EntityHistoryItem } from '$lib/shared/utils/pcd/history';
+} from '#lib/shared/utils/pcd/format.ts';
+import { formatHistoryKind, type EntityHistoryItem } from '#lib/shared/utils/pcd/history.ts';
 import { SITE_URL } from './site.js';
 import { join, fence, isoDate } from './md.js';
 

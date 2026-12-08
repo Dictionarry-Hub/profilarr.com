@@ -8,7 +8,7 @@ import type {
 	ApiResponse,
 	AuthInfo,
 	HttpMethod
-} from '$lib/types/api';
+} from '#lib/types/api.ts';
 import { generateExample, schemaToTypeString } from './schema.js';
 import { generateSnippets } from './snippets.js';
 import { slugify } from '../slug.js';

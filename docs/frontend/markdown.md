@@ -25,7 +25,7 @@ without maintaining a parser.
 
 ## Layouts
 
-Named mdsvex layouts are registered in `svelte.config.js`. Articles select one via the `layout`
+Named mdsvex layouts are registered in `vite.config.ts`. Articles select one via the `layout`
 frontmatter key:
 
 | Key        | Component                        | Used by        |
@@ -57,7 +57,7 @@ KaTeX rendering happens at build time; the KaTeX stylesheet is imported per-arti
 ## Diagrams
 
 Fenced code blocks with the `mermaid` language render to inline SVG at build time. The mdsvex
-`highlighter` in `svelte.config.js` sends them to `mermaidBlock` in `tooling/markdown/mermaid.ts`
+`highlighter` in `vite.config.ts` sends them to `mermaidBlock` in `tooling/markdown/mermaid.ts`
 and passes every other language to mdsvex's default Prism highlighter. The Markdown mirrors ship the
 fence source verbatim (see [llm.md](../backend/llm.md#docs-dev-log-and-wiki-artifacts)), so models
 read the Mermaid and browsers get the SVG. No Mermaid JavaScript reaches the browser.

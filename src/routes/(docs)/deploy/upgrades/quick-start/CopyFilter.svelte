@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { onDestroy } from 'svelte';
 	import { Copy, Check, CircleAlert } from '@lucide/svelte';
-	import Button from '$lib/client/ui/button/Button.svelte';
-	import Tooltip from '$lib/client/ui/tooltip/Tooltip.svelte';
+	import Button from '#lib/client/ui/button/Button.svelte';
+	import Tooltip from '#lib/client/ui/tooltip/Tooltip.svelte';
 
 	let { title, code }: { title: string; code: string } = $props();
 	let status = $state<'idle' | 'copied' | 'failed'>('idle');

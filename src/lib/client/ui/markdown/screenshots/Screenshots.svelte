@@ -1,9 +1,9 @@
 <script lang="ts">
-	import Tabs from '$lib/client/ui/tabs/Tabs.svelte';
-	import ThemeImage from '$lib/client/ui/markdown/image/ThemeImage.svelte';
-	import ImagePreview from '$lib/client/ui/markdown/image/ImagePreview.svelte';
-	import { captionParts } from '$lib/client/ui/markdown/image/caption';
-	import type { Screenshot } from '$lib/shared/utils/llm/components.js';
+	import Tabs from '#lib/client/ui/tabs/Tabs.svelte';
+	import ThemeImage from '#lib/client/ui/markdown/image/ThemeImage.svelte';
+	import ImagePreview from '#lib/client/ui/markdown/image/ImagePreview.svelte';
+	import { captionParts } from '#lib/client/ui/markdown/image/caption.ts';
+	import type { Screenshot } from '#lib/shared/utils/llm/components.js';
 
 	interface Props {
 		items: Screenshot[];

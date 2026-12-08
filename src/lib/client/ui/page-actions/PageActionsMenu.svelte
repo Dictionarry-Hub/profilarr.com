@@ -14,15 +14,15 @@
 	import { page } from '$app/state';
 	import { onMount } from 'svelte';
 	import SiClaude from '@icons-pack/svelte-simple-icons/icons/SiClaude';
-	import Button from '$lib/client/ui/button/Button.svelte';
-	import Dropdown from '$lib/client/ui/dropdown/Dropdown.svelte';
-	import DropdownHeader from '$lib/client/ui/dropdown/DropdownHeader.svelte';
-	import DropdownItem from '$lib/client/ui/dropdown/DropdownItem.svelte';
+	import Button from '#lib/client/ui/button/Button.svelte';
+	import Dropdown from '#lib/client/ui/dropdown/Dropdown.svelte';
+	import DropdownHeader from '#lib/client/ui/dropdown/DropdownHeader.svelte';
+	import DropdownItem from '#lib/client/ui/dropdown/DropdownItem.svelte';
 	import OpenAiIcon from './OpenAiIcon.svelte';
 	import SparkleIcon from './SparkleIcon.svelte';
-	import { clickOutside } from '$lib/client/utils/clickOutside';
-	import { copyArtifact, downloadArtifact } from '$lib/client/utils/artifact';
-	import { assistantLink, type Assistant } from '$lib/shared/utils/llm/index.js';
+	import { clickOutside } from '#lib/client/utils/clickOutside.ts';
+	import { copyArtifact, downloadArtifact } from '#lib/client/utils/artifact.ts';
+	import { assistantLink, type Assistant } from '#lib/shared/utils/llm/index.js';
 	import type { PageFormatAction } from './types';
 
 	interface Props {
@@ -116,7 +116,7 @@
 		open = false;
 		if (view === activeView) return;
 
-		const url = new URL(page.url);
+		const url = new URL(page.url.href);
 		if (view === 'yaml') {
 			url.searchParams.set('view', 'yaml');
 		} else {
@@ -124,8 +124,7 @@
 		}
 
 		void goto(`${url.pathname}${url.search}${url.hash}`, {
-			keepFocus: true,
-			noScroll: true
+			reset: false
 		});
 	}
 </script>

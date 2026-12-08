@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { captionParts } from '$lib/client/ui/markdown/image/caption';
+import { captionParts } from '#lib/client/ui/markdown/image/caption.ts';
 
 describe('captionParts', () => {
 	it('splits backtick spans out as code', () => {

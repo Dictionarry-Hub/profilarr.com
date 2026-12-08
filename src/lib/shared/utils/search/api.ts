@@ -1,4 +1,4 @@
-import type { ApiSpec } from '$lib/types/api';
+import type { ApiSpec } from '#lib/types/api.ts';
 import { BASELINE_ELO, type SearchEntry } from './types.js';
 
 // One entry per API operation. The HTML API reference is a single page with

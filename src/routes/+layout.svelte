@@ -1,9 +1,9 @@
 <script lang="ts">
 	import './layout.css';
-	import { theme } from '$lib/client/ui/theme/theme.svelte';
-	import { THEME_DEFINITIONS } from '$lib/client/ui/theme/themes';
-	import { database, DATABASES } from '$lib/client/ui/database/database.svelte';
-	import DropdownSelect from '$lib/client/ui/dropdown/DropdownSelect.svelte';
+	import { theme } from '#lib/client/ui/theme/theme.svelte.ts';
+	import { THEME_DEFINITIONS } from '#lib/client/ui/theme/themes.ts';
+	import { database, DATABASES } from '#lib/client/ui/database/database.svelte.ts';
+	import DropdownSelect from '#lib/client/ui/dropdown/DropdownSelect.svelte';
 	import {
 		Rss,
 		BookText,
@@ -24,16 +24,16 @@
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
-	import NavGroup from '$lib/client/ui/nav/NavGroup.svelte';
-	import NavGroupLabel from '$lib/client/ui/nav/NavGroupLabel.svelte';
-	import NavItem from '$lib/client/ui/nav/NavItem.svelte';
-	import { docIcons } from '$lib/client/ui/nav/doc-icons';
-	import SearchPalette from '$lib/client/ui/search/SearchPalette.svelte';
-	import TableOfContents from '$lib/client/ui/toc/TableOfContents.svelte';
-	import Tooltip from '$lib/client/ui/tooltip/Tooltip.svelte';
-	import { slugify } from '$lib/shared/utils/slug';
-	import { loadPcdNav } from '$lib/client/pcd/nav';
-	import type { PcdNavDatabase } from '$lib/types/pcd';
+	import NavGroup from '#lib/client/ui/nav/NavGroup.svelte';
+	import NavGroupLabel from '#lib/client/ui/nav/NavGroupLabel.svelte';
+	import NavItem from '#lib/client/ui/nav/NavItem.svelte';
+	import { docIcons } from '#lib/client/ui/nav/doc-icons.ts';
+	import SearchPalette from '#lib/client/ui/search/SearchPalette.svelte';
+	import TableOfContents from '#lib/client/ui/toc/TableOfContents.svelte';
+	import Tooltip from '#lib/client/ui/tooltip/Tooltip.svelte';
+	import { slugify } from '#lib/shared/utils/slug.ts';
+	import { loadPcdNav } from '#lib/client/pcd/nav.ts';
+	import type { PcdNavDatabase } from '#lib/types/pcd.ts';
 
 	const themeOptions = THEME_DEFINITIONS.map((d) => ({
 		value: d.id,

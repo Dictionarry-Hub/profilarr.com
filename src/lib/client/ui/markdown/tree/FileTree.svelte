@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { File, Folder } from '@lucide/svelte';
-	import type { TreeNode } from '$lib/shared/utils/llm/components.js';
+	import type { TreeNode } from '#lib/shared/utils/llm/components.js';
 
 	interface Props {
 		items: TreeNode[];

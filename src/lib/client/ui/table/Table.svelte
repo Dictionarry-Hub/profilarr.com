@@ -6,7 +6,7 @@
 	import { ChevronUp, ChevronDown, ChevronRight } from '@lucide/svelte';
 	import type { Snippet } from 'svelte';
 	import type { Column } from './types';
-	import Button from '$lib/client/ui/button/Button.svelte';
+	import Button from '#lib/client/ui/button/Button.svelte';
 
 	interface Props {
 		data: T[];

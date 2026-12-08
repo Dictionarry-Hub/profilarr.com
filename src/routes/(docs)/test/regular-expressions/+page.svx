@@ -8,8 +8,8 @@ next: [test/custom-formats]
 ---
 
 <script>
-	import Callout from '$lib/client/ui/callout/Callout.svelte';
-	import ThemeImage from '$lib/client/ui/markdown/image/ThemeImage.svelte';
+	import Callout from '#lib/client/ui/callout/Callout.svelte';
+	import ThemeImage from '#lib/client/ui/markdown/image/ThemeImage.svelte';
 </script>
 
 Profilarr doesn't have its own test editor for regular expressions. Instead, tests live on [regex101.com](https://regex101.com/), where you insert a pattern and add releases that should and shouldn't match. Paste its Regex101 ID into the expression in Profilarr, and Profilarr fetches the tests, runs each one through the [parser](/installation#the-parser), and shows which passed.

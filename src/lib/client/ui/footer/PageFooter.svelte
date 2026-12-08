@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { ArrowRight } from '@lucide/svelte';
-	import Card from '$lib/client/ui/card/Card.svelte';
-	import type { DocLink } from '$lib/shared/utils/llm/docs.js';
+	import Card from '#lib/client/ui/card/Card.svelte';
+	import type { DocLink } from '#lib/shared/utils/llm/docs.js';
 
 	interface Props {
 		links: DocLink[];

@@ -8,9 +8,9 @@ next: [deploy/upgrades/fields, deploy/upgrades/selection]
 ---
 
 <script>
-	import Callout from '$lib/client/ui/callout/Callout.svelte';
-	import AdaptiveList from '$lib/client/ui/adaptive-list/AdaptiveList.svelte';
-	import Screenshots from '$lib/client/ui/markdown/screenshots/Screenshots.svelte';
+	import Callout from '#lib/client/ui/callout/Callout.svelte';
+	import AdaptiveList from '#lib/client/ui/adaptive-list/AdaptiveList.svelte';
+	import Screenshots from '#lib/client/ui/markdown/screenshots/Screenshots.svelte';
 	import { fieldKinds, fieldKindColumns, firstGuessScreens, yearScreens, finalScreens } from './data';
 </script>
 

@@ -12,8 +12,8 @@ tags:
 ---
 
 <script>
-	import Callout from '$lib/client/ui/callout/Callout.svelte';
-	import ThemeImage from '$lib/client/ui/markdown/image/ThemeImage.svelte';
+	import Callout from '#lib/client/ui/callout/Callout.svelte';
+	import ThemeImage from '#lib/client/ui/markdown/image/ThemeImage.svelte';
 </script>
 
 Many people ask "How do I actually build profiles? I understand regex, I get custom formats, but how do qualities fit in? Where do scores come from? How does it all connect?"

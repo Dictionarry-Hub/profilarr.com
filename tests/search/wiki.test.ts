@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildWikiEntry } from '$lib/shared/utils/search/wiki';
+import { buildWikiEntry } from '#lib/shared/utils/search/wiki.ts';
 
 describe('buildWikiEntry', () => {
 	it('passes the frontmatter blurb through and routes tags to keywords', () => {

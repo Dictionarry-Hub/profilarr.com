@@ -1,4 +1,4 @@
-import type { ConditionType } from '$lib/types/pcd';
+import type { ConditionType } from '#lib/types/pcd.ts';
 
 const CONDITION_TYPE_ORDER: ConditionType[] = [
 	'resolution',

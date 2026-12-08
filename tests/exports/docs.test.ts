@@ -19,7 +19,7 @@ import {
 	docToMarkdown,
 	docTree,
 	type DocIndexEntry
-} from '$lib/shared/utils/llm/docs';
+} from '#lib/shared/utils/llm/docs.ts';
 
 describe('docToMarkdown', () => {
 	it('builds the preamble from frontmatter and strips it from the body', () => {

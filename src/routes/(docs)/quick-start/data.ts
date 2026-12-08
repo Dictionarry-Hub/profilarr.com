@@ -1,5 +1,5 @@
 import { Film, SlidersHorizontal, Tags } from '@lucide/svelte';
-import type { CodeExample, Screenshot } from '$lib/shared/utils/llm/components.js';
+import type { CodeExample, Screenshot } from '#lib/shared/utils/llm/components.js';
 
 // Component data for the Quick Start page. The page renders it and the
 // Markdown mirror serializes it, so both show the same thing.

@@ -10,16 +10,20 @@
 		Tags
 	} from '@lucide/svelte';
 	import type { Component } from 'svelte';
-	import AdaptiveList from '$lib/client/ui/adaptive-list/AdaptiveList.svelte';
-	import Badge from '$lib/client/ui/badge/Badge.svelte';
-	import DateTime from '$lib/client/ui/datetime/DateTime.svelte';
-	import type { Column } from '$lib/client/ui/table/types';
+	import AdaptiveList from '#lib/client/ui/adaptive-list/AdaptiveList.svelte';
+	import Badge from '#lib/client/ui/badge/Badge.svelte';
+	import DateTime from '#lib/client/ui/datetime/DateTime.svelte';
+	import type { Column } from '#lib/client/ui/table/types.ts';
 	import {
 		formatEntityType,
 		formatHistoryKind,
 		type EntityHistoryItem
-	} from '$lib/shared/utils/pcd/history';
-	import type { ChangeDetail, ChangeView, SummaryPart } from '$lib/shared/utils/pcd/history-view';
+	} from '#lib/shared/utils/pcd/history.ts';
+	import type {
+		ChangeDetail,
+		ChangeView,
+		SummaryPart
+	} from '#lib/shared/utils/pcd/history-view.ts';
 
 	interface Props {
 		history: EntityHistoryItem[];

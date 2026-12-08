@@ -1,8 +1,8 @@
 <script lang="ts">
 	import type { Component } from 'svelte';
 	import { ChevronDown, ChevronUp } from '@lucide/svelte';
-	import { clickOutside } from '$lib/client/utils/clickOutside';
-	import Button from '$lib/client/ui/button/Button.svelte';
+	import { clickOutside } from '#lib/client/utils/clickOutside.ts';
+	import Button from '#lib/client/ui/button/Button.svelte';
 	import Dropdown from './Dropdown.svelte';
 	import DropdownHeader from './DropdownHeader.svelte';
 	import DropdownItem from './DropdownItem.svelte';

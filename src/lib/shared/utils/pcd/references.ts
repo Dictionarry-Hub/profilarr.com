@@ -1,5 +1,5 @@
-import { slugify } from '$lib/shared/utils/slug';
-import type { CompiledDatabase, ProfileScore, QualityProfile } from '$lib/types/pcd';
+import { slugify } from '#lib/shared/utils/slug.ts';
+import type { CompiledDatabase, ProfileScore, QualityProfile } from '#lib/types/pcd.ts';
 
 export type RegularExpressionReference = {
 	name: string;

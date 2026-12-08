@@ -1,4 +1,4 @@
-import type { MarkdownColumn } from '$lib/shared/utils/llm/components.js';
+import type { MarkdownColumn } from '#lib/shared/utils/llm/components.js';
 
 // Component data for the Fields page. The page renders it and the Markdown
 // mirror serializes it, so both show the same thing.

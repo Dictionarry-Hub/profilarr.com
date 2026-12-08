@@ -1,5 +1,5 @@
 import { Eye, Film, Funnel, RotateCcwClock } from '@lucide/svelte';
-import type { MarkdownColumn, Screenshot } from '$lib/shared/utils/llm/components.js';
+import type { MarkdownColumn, Screenshot } from '#lib/shared/utils/llm/components.js';
 
 // Component data for the Upgrades page. The page renders it and the Markdown
 // mirror serializes it, so both show the same thing.

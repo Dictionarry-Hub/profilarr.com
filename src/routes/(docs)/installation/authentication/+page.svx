@@ -7,8 +7,8 @@ order: 2
 ---
 
 <script>
-	import AdaptiveList from '$lib/client/ui/adaptive-list/AdaptiveList.svelte';
-	import Callout from '$lib/client/ui/callout/Callout.svelte';
+	import AdaptiveList from '#lib/client/ui/adaptive-list/AdaptiveList.svelte';
+	import Callout from '#lib/client/ui/callout/Callout.svelte';
 	import { startupErrors, startupErrorColumns } from './data';
 </script>
 

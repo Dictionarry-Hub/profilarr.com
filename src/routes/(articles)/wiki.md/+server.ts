@@ -1,5 +1,5 @@
 import type { RequestHandler } from './$types';
-import { wikiIndexToMarkdown, type WikiMeta } from '$lib/shared/utils/llm/index.js';
+import { wikiIndexToMarkdown, type WikiMeta } from '#lib/shared/utils/llm/index.js';
 
 export const prerender = true;
 

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Copy, Check, CircleAlert } from '@lucide/svelte';
-	import Button from '$lib/client/ui/button/Button.svelte';
-	import { copyArtifact } from '$lib/client/utils/artifact';
+	import Button from '#lib/client/ui/button/Button.svelte';
+	import { copyArtifact } from '#lib/client/utils/artifact.ts';
 
 	interface Props {
 		url: string;

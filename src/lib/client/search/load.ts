@@ -1,4 +1,4 @@
-import type { SearchEntry } from '$lib/shared/utils/search/types';
+import type { SearchEntry } from '#lib/shared/utils/search/types.ts';
 import { createIndex, type SearchIndex } from './search.js';
 
 export const SEARCH_ELO_ENABLED = import.meta.env.PUBLIC_SEARCH_ELO_ENABLED === 'true';

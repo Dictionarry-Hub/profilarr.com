@@ -1,8 +1,8 @@
 import { error } from '@sveltejs/kit';
 import type { EntryGenerator, RequestHandler } from './$types';
-import { slugify } from '$lib/shared/utils/slug';
-import { mediaSettingsToYaml } from '$lib/shared/utils/yaml/index.js';
-import type { CompiledDatabase } from '$lib/types/pcd';
+import { slugify } from '#lib/shared/utils/slug.ts';
+import { mediaSettingsToYaml } from '#lib/shared/utils/yaml/index.js';
+import type { CompiledDatabase } from '#lib/types/pcd.ts';
 
 export const prerender = true;
 

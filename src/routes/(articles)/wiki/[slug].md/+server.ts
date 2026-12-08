@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
 import type { EntryGenerator, RequestHandler } from './$types';
-import { wikiToMarkdown, type WikiMeta } from '$lib/shared/utils/llm/index.js';
+import { wikiToMarkdown, type WikiMeta } from '#lib/shared/utils/llm/index.js';
 
 export const prerender = true;
 

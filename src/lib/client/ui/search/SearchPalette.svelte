@@ -1,17 +1,17 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
-	import Badge from '$lib/client/ui/badge/Badge.svelte';
-	import SearchInput from '$lib/client/ui/input/SearchInput.svelte';
-	import Kbd from '$lib/client/ui/kbd/Kbd.svelte';
-	import { popular, search, type SearchResult } from '$lib/client/search';
-	import { SEARCH } from '$lib/client/search/constants';
+	import Badge from '#lib/client/ui/badge/Badge.svelte';
+	import SearchInput from '#lib/client/ui/input/SearchInput.svelte';
+	import Kbd from '#lib/client/ui/kbd/Kbd.svelte';
+	import { popular, search, type SearchResult } from '#lib/client/search/index.ts';
+	import { SEARCH } from '#lib/client/search/constants.ts';
 	import {
 		loadSearchIndex,
 		SEARCH_ELO_ENABLED,
 		type LoadedSearch
-	} from '$lib/client/search/load';
-	import { recordClick } from '$lib/client/search/clicks';
-	import type { SearchEntryType } from '$lib/shared/utils/search/types';
+	} from '#lib/client/search/load.ts';
+	import { recordClick } from '#lib/client/search/clicks.ts';
+	import type { SearchEntryType } from '#lib/shared/utils/search/types.ts';
 
 	interface Props {
 		/** Active database id; scopes which index is loaded. */

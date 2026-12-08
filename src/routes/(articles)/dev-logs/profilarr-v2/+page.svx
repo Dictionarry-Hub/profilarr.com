@@ -18,7 +18,7 @@ For those unfamiliar, Profilarr syncs quality profiles, custom formats, and medi
 v2 has been in closed beta for a few months and is now publicly available! Here's a preview:
 
 <script>
-	import ThemeImage from '$lib/client/ui/markdown/image/ThemeImage.svelte';
+	import ThemeImage from '#lib/client/ui/markdown/image/ThemeImage.svelte';
 </script>
 
 <ThemeImage

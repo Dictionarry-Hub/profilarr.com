@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { markSegments, stripMarks } from '$lib/client/ui/markdown/code/marks';
+import { markSegments, stripMarks } from '#lib/client/ui/markdown/code/marks.ts';
 
 describe('markSegments', () => {
 	it('splits a line around a marked range', () => {

@@ -11,9 +11,9 @@ tags:
 ---
 
 <script>
-	import ThemeImage from '$lib/client/ui/markdown/image/ThemeImage.svelte';
-	import Callout from '$lib/client/ui/callout/Callout.svelte';
-	import CodeBlock from '$lib/client/ui/markdown/code/CodeBlock.svelte';
+	import ThemeImage from '#lib/client/ui/markdown/image/ThemeImage.svelte';
+	import Callout from '#lib/client/ui/callout/Callout.svelte';
+	import CodeBlock from '#lib/client/ui/markdown/code/CodeBlock.svelte';
 
 	const filterExamples = [
 		{

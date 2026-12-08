@@ -1,12 +1,12 @@
 import type { RequestHandler } from './$types';
-import { llmsTxt } from '$lib/shared/utils/llm/llms.js';
+import { llmsTxt } from '#lib/shared/utils/llm/llms.js';
 import {
 	docIndexEntry,
 	type DevLogMeta,
 	type DocMeta,
 	type WikiMeta
-} from '$lib/shared/utils/llm/index.js';
-import type { CompiledDatabase } from '$lib/types/pcd';
+} from '#lib/shared/utils/llm/index.js';
+import type { CompiledDatabase } from '#lib/types/pcd.ts';
 
 // Plain text so the Markdown footer hook leaves it alone: this is the index
 // the footer points to.

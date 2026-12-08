@@ -9,8 +9,8 @@ import {
 	docToMarkdown,
 	type DocIndexEntry,
 	type DocLink
-} from '$lib/shared/utils/llm/index.js';
-import { docSource, docsIndex, findDoc } from '$lib/server/docs';
+} from '#lib/shared/utils/llm/index.js';
+import { docSource, docsIndex, findDoc } from '#lib/server/docs.ts';
 
 export const prerender = true;
 
@@ -27,7 +27,7 @@ const sources = import.meta.glob<string>(
 );
 
 // Component data the pages embed, serialized into the Markdown. See
-// componentsToMarkdown in $lib/shared/utils/llm/components.ts.
+// componentsToMarkdown in #lib/shared/utils/llm/components.ts.
 const dataModules = import.meta.glob<Record<string, unknown>>(
 	['/src/routes/data.ts', '/src/routes/?docs?/**/data.ts'],
 	{ eager: true }

@@ -6,7 +6,7 @@ order: 9
 ---
 
 <script>
-	import Callout from '$lib/client/ui/callout/Callout.svelte';
+	import Callout from '#lib/client/ui/callout/Callout.svelte';
 </script>
 
 Profilarr users hang out on Discord and Reddit, and bugs and feature requests go to GitHub.

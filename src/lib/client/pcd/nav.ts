@@ -1,4 +1,4 @@
-import type { PcdNavDatabase } from '$lib/types/pcd';
+import type { PcdNavDatabase } from '#lib/types/pcd.ts';
 
 // Sidebar entity names, one static JSON per database (see the nav.json
 // route). Cached per database for the life of the page so switching back and

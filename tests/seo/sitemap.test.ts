@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { renderSitemap } from '$lib/shared/utils/seo/xml';
+import { renderSitemap } from '#lib/shared/utils/seo/xml.ts';
 
 describe('renderSitemap', () => {
 	it('lists each entry as an absolute URL with an optional date-only lastmod', () => {

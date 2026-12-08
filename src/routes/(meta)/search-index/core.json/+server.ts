@@ -1,12 +1,12 @@
 import type { RequestHandler } from './$types';
-import type { DevLogMeta, DocMeta, WikiMeta } from '$lib/shared/utils/llm/index.js';
-import { buildApiEndpointEntries } from '$lib/shared/utils/search/api.js';
-import { buildDevLogEntry } from '$lib/shared/utils/search/devlog.js';
-import { buildDocEntry, buildDocSectionEntries } from '$lib/shared/utils/search/docs.js';
-import { docIndexEntry } from '$lib/shared/utils/llm/docs.js';
-import { buildWikiEntry } from '$lib/shared/utils/search/wiki.js';
-import { applyRatings } from '$lib/shared/utils/search/ratings.js';
-import { loadApiSpec } from '$lib/shared/utils/openapi/index.js';
+import type { DevLogMeta, DocMeta, WikiMeta } from '#lib/shared/utils/llm/index.js';
+import { buildApiEndpointEntries } from '#lib/shared/utils/search/api.js';
+import { buildDevLogEntry } from '#lib/shared/utils/search/devlog.js';
+import { buildDocEntry, buildDocSectionEntries } from '#lib/shared/utils/search/docs.js';
+import { docIndexEntry } from '#lib/shared/utils/llm/docs.js';
+import { buildWikiEntry } from '#lib/shared/utils/search/wiki.js';
+import { applyRatings } from '#lib/shared/utils/search/ratings.js';
+import { loadApiSpec } from '#lib/shared/utils/openapi/index.js';
 
 export const prerender = true;
 

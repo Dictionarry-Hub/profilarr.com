@@ -11,10 +11,10 @@ const rule: LintRule = {
 
 		for (const file of files) {
 			const hasDirectSeo =
-				file.content.includes("from '$lib/client/ui/utils/SEO.svelte'") &&
+				file.content.includes("from '#lib/client/ui/utils/SEO.svelte'") &&
 				file.content.includes('<SEO');
 			const hasListPageSeo =
-				file.content.includes("from '$lib/client/ui/list-page/ListPage.svelte'") &&
+				file.content.includes("from '#lib/client/ui/list-page/ListPage.svelte'") &&
 				file.content.includes('<ListPage');
 
 			if (!hasDirectSeo && !hasListPageSeo) {

@@ -7,7 +7,7 @@ order: 4
 ---
 
 <script>
-	import Callout from '$lib/client/ui/callout/Callout.svelte';
+	import Callout from '#lib/client/ui/callout/Callout.svelte';
 </script>
 
 Profilarr can back itself up on a schedule or manually. Each backup is a single archive that holds:

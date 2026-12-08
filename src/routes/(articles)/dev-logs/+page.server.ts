@@ -1,4 +1,4 @@
-import type { DevLogMeta } from '$lib/shared/utils/llm/index.js';
+import type { DevLogMeta } from '#lib/shared/utils/llm/index.js';
 
 // `?articles?` matches the `(articles)` route group. Vite treats escaped
 // parentheses differently in dev and build, so the pattern avoids them.

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { ChevronLeft, ChevronRight, X } from '@lucide/svelte';
-	import Button from '$lib/client/ui/button/Button.svelte';
-	import Dialog from '$lib/client/ui/dialog/Dialog.svelte';
+	import Button from '#lib/client/ui/button/Button.svelte';
+	import Dialog from '#lib/client/ui/dialog/Dialog.svelte';
 	import ThemeImage from './ThemeImage.svelte';
 	import { captionParts } from './caption';
 	import type { Component } from 'svelte';

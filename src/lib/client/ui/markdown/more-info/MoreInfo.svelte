@@ -5,7 +5,7 @@
 		moreInfoLinks,
 		type DocIndexEntry,
 		type DocNavNode
-	} from '$lib/shared/utils/llm/docs.js';
+	} from '#lib/shared/utils/llm/docs.js';
 
 	interface Props {
 		/** Comma-separated docs slugs, each with an optional `#anchor` and an

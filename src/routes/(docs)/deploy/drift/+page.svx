@@ -8,7 +8,7 @@ next: [deploy/cleanup, deploy/sync]
 ---
 
 <script>
-	import ThemeImage from '$lib/client/ui/markdown/image/ThemeImage.svelte';
+	import ThemeImage from '#lib/client/ui/markdown/image/ThemeImage.svelte';
 </script>
 
 Drift detection checks whether Radarr or Sonarr still matches your configurations in Profilarr. If you change a custom format score directly in the Arr, for example, the two versions no longer agree. Profilarr shows those differences so you can see what changed before deciding whether to sync again.

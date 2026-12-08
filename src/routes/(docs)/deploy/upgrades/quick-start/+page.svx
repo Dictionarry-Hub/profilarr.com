@@ -8,9 +8,9 @@ next: [deploy/upgrades/fields]
 ---
 
 <script lang="ts">
-	import AdaptiveList from '$lib/client/ui/adaptive-list/AdaptiveList.svelte';
-	import Callout from '$lib/client/ui/callout/Callout.svelte';
-	import ThemeImage from '$lib/client/ui/markdown/image/ThemeImage.svelte';
+	import AdaptiveList from '#lib/client/ui/adaptive-list/AdaptiveList.svelte';
+	import Callout from '#lib/client/ui/callout/Callout.svelte';
+	import ThemeImage from '#lib/client/ui/markdown/image/ThemeImage.svelte';
 	import { exampleFilters, exampleFilterColumns } from './data';
 	import CopyFilter from './CopyFilter.svelte';
 </script>

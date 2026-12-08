@@ -72,7 +72,7 @@ function walk(nodes: AnyNode[], offsets: number[], file: string, violations: Vio
 				violations.push({
 					rule: 'no-raw-ui',
 					file,
-					message: `Raw <${node.name}> element. Use a component from $lib/client/ui/ instead.`,
+					message: `Raw <${node.name}> element. Use a component from #lib/client/ui/ instead.`,
 					line,
 					column
 				});
@@ -94,7 +94,7 @@ function walk(nodes: AnyNode[], offsets: number[], file: string, violations: Vio
 const rule: LintRule = {
 	name: 'no-raw-ui',
 	description:
-		'No raw HTML UI elements in routes or client code. Use components from $lib/client/ui/.',
+		'No raw HTML UI elements in routes or client code. Use components from #lib/client/ui/.',
 	category: 'ui',
 	severity: 'error',
 	files: 'src/**/*.svelte',

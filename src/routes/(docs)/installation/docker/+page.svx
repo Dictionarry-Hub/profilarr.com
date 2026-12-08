@@ -7,11 +7,11 @@ order: 1
 ---
 
 <script>
-	import AdaptiveList from '$lib/client/ui/adaptive-list/AdaptiveList.svelte';
-	import Callout from '$lib/client/ui/callout/Callout.svelte';
-	import CodeBlock from '$lib/client/ui/markdown/code/CodeBlock.svelte';
-	import ThemeImage from '$lib/client/ui/markdown/image/ThemeImage.svelte';
-	import FileTree from '$lib/client/ui/markdown/tree/FileTree.svelte';
+	import AdaptiveList from '#lib/client/ui/adaptive-list/AdaptiveList.svelte';
+	import Callout from '#lib/client/ui/callout/Callout.svelte';
+	import CodeBlock from '#lib/client/ui/markdown/code/CodeBlock.svelte';
+	import ThemeImage from '#lib/client/ui/markdown/image/ThemeImage.svelte';
+	import FileTree from '#lib/client/ui/markdown/tree/FileTree.svelte';
 	import { install, configTree, idExample, nonRootExample, healthChecks, healthCheckColumns, dockerPsExample, updateByHand, watchtowerCompose, scheduledPull, renovateImage, renovateRule } from './data';
 </script>
 

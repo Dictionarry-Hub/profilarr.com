@@ -1,4 +1,4 @@
-import { TIER_SIZE_UNIT_LABELS, type TierSizeUnit } from '$lib/shared/utils/pcd/format';
+import { TIER_SIZE_UNIT_LABELS, type TierSizeUnit } from '#lib/shared/utils/pcd/format.ts';
 
 const STORAGE_KEY = 'tier-size-unit';
 const DEFAULT: TierSizeUnit = 'mb-min';

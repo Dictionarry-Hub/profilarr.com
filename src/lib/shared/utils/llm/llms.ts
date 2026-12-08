@@ -1,5 +1,5 @@
-import type { CompiledDatabase } from '$lib/types/pcd';
-import { slugify } from '$lib/shared/utils/slug';
+import type { CompiledDatabase } from '#lib/types/pcd.ts';
+import { slugify } from '#lib/shared/utils/slug.ts';
 import type { DevLogIndexEntry } from './devlog.js';
 import { docMarkdownPath, docTree, type DocIndexEntry, type DocNode } from './docs.js';
 import { join } from './md.js';

@@ -2,8 +2,8 @@
 // llm serializers so the History section and its markdown artifact cannot
 // drift apart. Loading the compiled history lives in history-data.ts.
 
-import type { HistoryEntry } from '$lib/types/pcd';
-import { slugify } from '$lib/shared/utils/slug';
+import type { HistoryEntry } from '#lib/types/pcd.ts';
+import { slugify } from '#lib/shared/utils/slug.ts';
 import type { ChangeView } from './history-view.js';
 
 export interface EntityHistoryLink {

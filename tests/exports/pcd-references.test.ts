@@ -1,12 +1,17 @@
 import { describe, expect, it } from 'vitest';
-import { customFormatToMarkdown } from '$lib/shared/utils/llm/pcd';
+import { customFormatToMarkdown } from '#lib/shared/utils/llm/pcd.ts';
 import {
 	customFormatProfileReferences,
 	formatProfileScore,
 	profileCustomFormatScores,
 	regularExpressionReferences
-} from '$lib/shared/utils/pcd/references';
-import type { CompiledDatabase, CustomFormat, ProfileScore, QualityProfile } from '$lib/types/pcd';
+} from '#lib/shared/utils/pcd/references.ts';
+import type {
+	CompiledDatabase,
+	CustomFormat,
+	ProfileScore,
+	QualityProfile
+} from '#lib/types/pcd.ts';
 
 function customFormat(name: string, conditions: CustomFormat['conditions'] = []): CustomFormat {
 	return {

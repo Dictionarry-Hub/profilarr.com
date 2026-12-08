@@ -2,7 +2,7 @@
 // the llm serializers so the HTML page and its markdown artifact cannot
 // drift apart.
 
-import type { Condition, ConditionData } from '$lib/types/pcd';
+import type { Condition, ConditionData } from '#lib/types/pcd.ts';
 
 const BYTES_PER_GB = 1024 ** 3;
 

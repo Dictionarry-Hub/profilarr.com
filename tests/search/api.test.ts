@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { buildApiEndpointEntries } from '$lib/shared/utils/search/api';
-import type { ApiEndpoint, ApiSpec } from '$lib/types/api';
+import { buildApiEndpointEntries } from '#lib/shared/utils/search/api.ts';
+import type { ApiEndpoint, ApiSpec } from '#lib/types/api.ts';
 
 function endpoint(overrides: Partial<ApiEndpoint> = {}): ApiEndpoint {
 	return {

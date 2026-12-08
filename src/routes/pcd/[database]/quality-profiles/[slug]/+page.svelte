@@ -15,30 +15,34 @@
 		TrendingUp
 	} from '@lucide/svelte';
 	import type { Component } from 'svelte';
-	import EntityHistory from '$lib/client/pcd/EntityHistory.svelte';
-	import EntityView from '$lib/client/pcd/EntityView.svelte';
-	import AdaptiveList from '$lib/client/ui/adaptive-list/AdaptiveList.svelte';
-	import Badge from '$lib/client/ui/badge/Badge.svelte';
-	import Button from '$lib/client/ui/button/Button.svelte';
-	import Callout from '$lib/client/ui/callout/Callout.svelte';
-	import Dropdown from '$lib/client/ui/dropdown/Dropdown.svelte';
-	import DropdownHeader from '$lib/client/ui/dropdown/DropdownHeader.svelte';
-	import PageHeader from '$lib/client/ui/header/PageHeader.svelte';
-	import PageActionsMenu from '$lib/client/ui/page-actions/PageActionsMenu.svelte';
-	import type { PageFormatAction } from '$lib/client/ui/page-actions/types';
-	import FilterInput from '$lib/client/ui/input/FilterInput.svelte';
-	import type { Column } from '$lib/client/ui/table/types';
-	import Tooltip from '$lib/client/ui/tooltip/Tooltip.svelte';
-	import SEO from '$lib/client/ui/utils/SEO.svelte';
-	import { clickOutside } from '$lib/client/utils/clickOutside';
-	import { matchesAll, type FilterField, type FilterRule } from '$lib/shared/utils/filter/rules';
+	import EntityHistory from '#lib/client/pcd/EntityHistory.svelte';
+	import EntityView from '#lib/client/pcd/EntityView.svelte';
+	import AdaptiveList from '#lib/client/ui/adaptive-list/AdaptiveList.svelte';
+	import Badge from '#lib/client/ui/badge/Badge.svelte';
+	import Button from '#lib/client/ui/button/Button.svelte';
+	import Callout from '#lib/client/ui/callout/Callout.svelte';
+	import Dropdown from '#lib/client/ui/dropdown/Dropdown.svelte';
+	import DropdownHeader from '#lib/client/ui/dropdown/DropdownHeader.svelte';
+	import PageHeader from '#lib/client/ui/header/PageHeader.svelte';
+	import PageActionsMenu from '#lib/client/ui/page-actions/PageActionsMenu.svelte';
+	import type { PageFormatAction } from '#lib/client/ui/page-actions/types.ts';
+	import FilterInput from '#lib/client/ui/input/FilterInput.svelte';
+	import type { Column } from '#lib/client/ui/table/types.ts';
+	import Tooltip from '#lib/client/ui/tooltip/Tooltip.svelte';
+	import SEO from '#lib/client/ui/utils/SEO.svelte';
+	import { clickOutside } from '#lib/client/utils/clickOutside.ts';
+	import {
+		matchesAll,
+		type FilterField,
+		type FilterRule
+	} from '#lib/shared/utils/filter/rules.ts';
 	import {
 		formatProfileScore,
 		sortProfileScores,
 		type ProfileCustomFormatScore,
 		type ProfileScoreSortKey,
 		type SortDirection
-	} from '$lib/shared/utils/pcd/references';
+	} from '#lib/shared/utils/pcd/references.ts';
 
 	let { data } = $props();
 	const profile = $derived(data.profile);
