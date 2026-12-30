@@ -2,8 +2,42 @@
 layout: docs
 title: Deploy
 blurb: Getting your configuration into Radarr and Sonarr.
-groupDescription: "#todo"
+groupDescription: "How configurations reach Radarr and Sonarr, and what Profilarr can run against your instances once they are connected: adding Arr instances, syncing, drift detection, cleanup, automated upgrades, and renames. Nothing in this section needs the parser."
+author: https://github.com/santiagosayshey
 order: 6
+next: [deploy/arr-instances]
 ---
 
-TODO: How configuration gets from Profilarr into Radarr and Sonarr, and what Profilarr can do with your instances once it's there. Covers adding instances, syncing, checking for drift, cleaning up entities Profilarr no longer manages, and automated upgrades and renames, with links to each page in this section. Notes that nothing here needs the parser service.
+<script>
+	import AdaptiveList from '#lib/client/ui/adaptive-list/AdaptiveList.svelte';
+	import { deployPages, deployPageColumns } from './data';
+</script>
+
+At this point you have configurations that work, whether they came straight from a database or from your own changes in [Build](/build) and [Test](/test). None of them affect your media server on their own, though. Until Profilarr sends them to Radarr or Sonarr, your Arrs keep using whatever settings they had before.
+
+To bridge that gap, you connect each Radarr or Sonarr server to Profilarr as an **Arr instance**. An instance is Profilarr's connection to one running Arr, using its URL and API key. Each instance keeps its own selections and schedules. You can connect a single Radarr and Sonarr, or run separate servers for 1080p, 4K, and anime with different profiles on each.
+
+Once an instance is connected, syncing takes the configurations you pick in Profilarr and applies them to Radarr or Sonarr. For each instance, you choose its media management settings, a default delay profile, and the quality profiles it should receive (Profilarr brings along the custom formats those profiles depend on automatically). You can run a sync by hand, put it on a schedule, or let it trigger whenever a database updates, so changes reach your Arrs without you copying them over yourself.
+
+Because Profilarr already talks to your Arrs, it can also look after the instances themselves and the library sitting in them. It can watch for changes made directly in Radarr or Sonarr, clean up profiles and custom formats you stopped syncing, search existing items for better releases, and trigger renames when metadata or naming formats change. Here is everything this section covers:
+
+<div class="mb-5">
+<AdaptiveList
+	data={deployPages}
+	columns={deployPageColumns}
+	href={(row) => row.href}>
+	{#snippet cell(row, col)}
+		{#if col.key === 'feature'}
+			<span class="font-medium text-link-text group-hover/row:underline">{row.feature}</span>
+		{:else}
+			{row.description}
+		{/if}
+	{/snippet}
+	{#snippet card(row)}
+		<div class="flex flex-col gap-1">
+			<div class="font-medium text-link-text group-hover/row:underline">{row.feature}</div>
+			<div class="text-sm text-text-muted">{row.description}</div>
+		</div>
+	{/snippet}
+</AdaptiveList>
+</div>
