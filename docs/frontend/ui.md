@@ -163,11 +163,12 @@ positioning - the consumer controls those via class passthrough.
 
 `src/lib/client/ui/adaptive-list/AdaptiveList.svelte`
 
-Responsive data list: renders a `Table` at `lg` and above, and a `Card` grid (one to three columns
-by breakpoint) below. `view="cards"` skips the table and renders the card grid at every breakpoint
-(for small datasets where a table is ceremony), capped at two columns; `columns` is then unused.
-Generic over the row type, which must carry a string index signature. Used by the PCD entity detail
-pages and the API reference.
+Responsive data list driven by Tailwind `@container` queries against the content column: renders a
+`Table` (with horizontal scroll on overflow) at `@2xl` (`42rem`) and above, and a `Card` grid
+(one column below `@md`, two columns from `@md` / `28rem`) below. `view="cards"` skips the table
+and renders the one-to-two column card grid at every width (for small datasets where a table is
+ceremony); `columns` is then unused. Generic over the row type, which must carry a string index
+signature. Used by the PCD entity detail pages and the API reference.
 
 `markdown="code"` exports each row's `title`, optional `description`, and fenced `code` using its
 `language`, instead of a table. This lets a list show descriptions and copy buttons while its
@@ -469,8 +470,8 @@ always when `clearable` is set; `onclear` runs after it empties the text.
 that opens the field in a `Dialog` with the `results` snippet below it and the optional `footer`
 snippet under that; the button shows the current value, so a query typed in the popup stays visible
 after it closes. `popupPlaceholder` overrides the placeholder inside the popup, where there is room
-for more detail. `responsive` is inline at `lg` and up and a popup below, matching `AdaptiveList`'s
-table and card breakpoint. The value is shared between the field and the popup. `onkeydown` runs for
+for more detail. `responsive` is inline at `@2xl` (`42rem` container width) and up and a popup
+below, matching `AdaptiveList`'s table and card breakpoint. The value is shared between the field and the popup. `onkeydown` runs for
 both inputs before the built-in handling; calling `preventDefault()` skips it, so consumers can add
 keyboard navigation over their results.
 
@@ -667,11 +668,14 @@ headings (`h1` to `h3`) with ids become entries, and the first `h1` (with or wit
 a title link back to `#top`. Renders nothing on pages without id'd headings. Headings carrying a
 `data-method` attribute get a color-coded HTTP method label (used by the API reference).
 
-No props. Positioning is owned by the root layout, not the component: floated to the right of the
-content column, pinned to the viewport (`position: fixed`) with an internal scrollbar when taller
-than the viewport. The content column is `max-w-3xl` for prose and `max-w-5xl` on PCD routes (tables
-and diffs); the panel is hidden below 1280px for the prose column and below 1600px for the wide one,
-where the pair would not fit beside the sidebar.
+No props. Positioning is owned by the root layout, not the component, using `:root` shell layout
+tokens in `src/routes/layout.css` (`--layout-sidebar-width: 20rem`, `--layout-content-width: 56rem`,
+`--layout-toc-width: 14rem`, `--layout-toc-gap: 2rem`). Every route uses the unified `56rem` (`4xl`)
+content column inside an `@container` wrapper. Below `1500px`, the content column centers in `<main>`
+and the TOC rail is hidden. At `1500px` and above, `.page-shell` switches to a two-column CSS Grid
+with a sticky reserved right rail (`position: sticky`) that scrolls internally when taller than the
+viewport and stays reserved even on pages without headings so navigation never shifts content
+horizontally.
 
 ### Dropdown
 

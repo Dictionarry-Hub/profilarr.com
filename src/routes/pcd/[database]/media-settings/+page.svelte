@@ -8,8 +8,8 @@
 
 	const columns: Column<Row>[] = [
 		{ key: 'name', header: 'Name', sortable: true },
-		{ key: 'propersRepacks', header: 'Propers & Repacks', width: '12rem' },
-		{ key: 'mediaInfo', header: 'Media Info', width: '8rem' }
+		{ key: 'propersRepacks', header: 'Propers & Repacks', width: 'w-48' },
+		{ key: 'mediaInfo', header: 'Media Info', width: 'w-32' }
 	];
 </script>
 
