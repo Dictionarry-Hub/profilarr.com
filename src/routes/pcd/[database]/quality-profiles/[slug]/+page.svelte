@@ -1,19 +1,17 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import {
-		ArrowDown01,
-		ArrowDown10,
-		ArrowDownAZ,
-		ArrowDownZA,
-		ChevronDown,
-		ChevronUp,
-		CircleSlash,
-		CopyPlus,
-		Earth,
-		PanelBottomOpen,
-		Tags,
-		TrendingUp
-	} from '@lucide/svelte';
+	import ArrowDown01 from '@lucide/svelte/icons/arrow-down-0-1';
+	import ArrowDown10 from '@lucide/svelte/icons/arrow-down-1-0';
+	import ArrowDownAZ from '@lucide/svelte/icons/arrow-down-a-z';
+	import ArrowDownZA from '@lucide/svelte/icons/arrow-down-z-a';
+	import ChevronDown from '@lucide/svelte/icons/chevron-down';
+	import ChevronUp from '@lucide/svelte/icons/chevron-up';
+	import CircleSlash from '@lucide/svelte/icons/circle-slash';
+	import CopyPlus from '@lucide/svelte/icons/copy-plus';
+	import Earth from '@lucide/svelte/icons/earth';
+	import PanelBottomOpen from '@lucide/svelte/icons/panel-bottom-open';
+	import Tags from '@lucide/svelte/icons/tags';
+	import TrendingUp from '@lucide/svelte/icons/trending-up';
 	import type { Component } from 'svelte';
 	import EntityHistory from '#lib/client/pcd/EntityHistory.svelte';
 	import EntityView from '#lib/client/pcd/EntityView.svelte';

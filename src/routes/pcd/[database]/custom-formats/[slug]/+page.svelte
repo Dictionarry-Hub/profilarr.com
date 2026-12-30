@@ -1,19 +1,17 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import {
-		BookOpen,
-		CalendarDays,
-		Flag,
-		HardDrive,
-		Languages,
-		Monitor,
-		Radio,
-		Regex,
-		ScanText,
-		SlidersHorizontal,
-		Tags,
-		Users
-	} from '@lucide/svelte';
+	import BookOpen from '@lucide/svelte/icons/book-open';
+	import CalendarDays from '@lucide/svelte/icons/calendar-days';
+	import Flag from '@lucide/svelte/icons/flag';
+	import HardDrive from '@lucide/svelte/icons/hard-drive';
+	import Languages from '@lucide/svelte/icons/languages';
+	import Monitor from '@lucide/svelte/icons/monitor';
+	import Radio from '@lucide/svelte/icons/radio';
+	import Regex from '@lucide/svelte/icons/regex';
+	import ScanText from '@lucide/svelte/icons/scan-text';
+	import SlidersHorizontal from '@lucide/svelte/icons/sliders-horizontal';
+	import Tags from '@lucide/svelte/icons/tags';
+	import Users from '@lucide/svelte/icons/users';
 	import type { Component } from 'svelte';
 	import EntityHistory from '#lib/client/pcd/EntityHistory.svelte';
 	import EntityView from '#lib/client/pcd/EntityView.svelte';

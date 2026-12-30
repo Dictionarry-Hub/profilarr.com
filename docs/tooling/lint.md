@@ -23,6 +23,9 @@ Standard ESLint setup with `typescript-eslint` and `eslint-plugin-svelte`. Confi
 
 - `@typescript-eslint/no-explicit-any: error` - no `any` types
 - `svelte/button-has-type: error` - buttons must specify `type`
+- `@typescript-eslint/no-restricted-imports` + `no-restricted-syntax` (`src/**`) - forbids runtime
+  static and dynamic imports from `@lucide/svelte` and `@lucide/svelte/icons`; import individual
+  icons from `@lucide/svelte/icons/<name>` (type-only root imports are allowed)
 
 ## Custom Lint Framework
 

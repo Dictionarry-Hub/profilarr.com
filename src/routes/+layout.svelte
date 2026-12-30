@@ -4,23 +4,21 @@
 	import { THEME_DEFINITIONS } from '#lib/client/ui/theme/themes.ts';
 	import { database, DATABASES } from '#lib/client/ui/database/database.svelte.ts';
 	import DropdownSelect from '#lib/client/ui/dropdown/DropdownSelect.svelte';
-	import {
-		Rss,
-		BookText,
-		House,
-		BookOpen,
-		Trash2,
-		Flame,
-		SlidersHorizontal,
-		Tags,
-		Regex,
-		Clock,
-		FileText,
-		Settings,
-		Ruler,
-		Code,
-		TriangleAlert
-	} from '@lucide/svelte';
+	import Rss from '@lucide/svelte/icons/rss';
+	import BookText from '@lucide/svelte/icons/book-text';
+	import House from '@lucide/svelte/icons/house';
+	import BookOpen from '@lucide/svelte/icons/book-open';
+	import Trash2 from '@lucide/svelte/icons/trash';
+	import Flame from '@lucide/svelte/icons/flame';
+	import SlidersHorizontal from '@lucide/svelte/icons/sliders-horizontal';
+	import Tags from '@lucide/svelte/icons/tags';
+	import Regex from '@lucide/svelte/icons/regex';
+	import Clock from '@lucide/svelte/icons/clock';
+	import FileText from '@lucide/svelte/icons/file-text';
+	import Settings from '@lucide/svelte/icons/settings';
+	import Ruler from '@lucide/svelte/icons/ruler';
+	import Code from '@lucide/svelte/icons/code';
+	import TriangleAlert from '@lucide/svelte/icons/triangle-alert';
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 	import { goto } from '$app/navigation';

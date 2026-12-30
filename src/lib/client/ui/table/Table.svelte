@@ -3,7 +3,9 @@
 	generics="T extends Record<string, unknown>">
 	import { goto } from '$app/navigation';
 	import { SvelteSet } from 'svelte/reactivity';
-	import { ChevronUp, ChevronDown, ChevronRight } from '@lucide/svelte';
+	import ChevronUp from '@lucide/svelte/icons/chevron-up';
+	import ChevronDown from '@lucide/svelte/icons/chevron-down';
+	import ChevronRight from '@lucide/svelte/icons/chevron-right';
 	import type { Snippet } from 'svelte';
 	import type { Column } from './types';
 	import Button from '#lib/client/ui/button/Button.svelte';

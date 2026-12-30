@@ -1,6 +1,8 @@
 <script lang="ts">
 	import { onDestroy } from 'svelte';
-	import { Copy, Check, CircleAlert } from '@lucide/svelte';
+	import Copy from '@lucide/svelte/icons/copy';
+	import Check from '@lucide/svelte/icons/check';
+	import CircleAlert from '@lucide/svelte/icons/circle-alert';
 	import Button from '#lib/client/ui/button/Button.svelte';
 	import Tooltip from '#lib/client/ui/tooltip/Tooltip.svelte';
 

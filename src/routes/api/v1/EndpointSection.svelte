@@ -8,7 +8,7 @@
 	import SiPython from '@icons-pack/svelte-simple-icons/icons/SiPython';
 	import SiTypescript from '@icons-pack/svelte-simple-icons/icons/SiTypescript';
 	import SiDotnet from '@icons-pack/svelte-simple-icons/icons/SiDotnet';
-	import { Braces } from '@lucide/svelte';
+	import Braces from '@lucide/svelte/icons/braces';
 	import Button from '#lib/client/ui/button/Button.svelte';
 	import CopyMarkdown from '#lib/client/ui/copy-markdown/CopyMarkdown.svelte';
 	import Tooltip from '#lib/client/ui/tooltip/Tooltip.svelte';

@@ -1,4 +1,7 @@
-import { Eye, Film, Funnel, RotateCcwClock } from '@lucide/svelte';
+import Eye from '@lucide/svelte/icons/eye';
+import Film from '@lucide/svelte/icons/film';
+import Funnel from '@lucide/svelte/icons/funnel';
+import RotateCcwClock from '@lucide/svelte/icons/rotate-ccw-clock';
 import type { MarkdownColumn, Screenshot } from '#lib/shared/utils/llm/components.js';
 
 // Component data for the Upgrades page. The page renders it and the Markdown

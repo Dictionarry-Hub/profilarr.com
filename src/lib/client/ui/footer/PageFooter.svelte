@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ArrowRight } from '@lucide/svelte';
+	import ArrowRight from '@lucide/svelte/icons/arrow-right';
 	import Card from '#lib/client/ui/card/Card.svelte';
 	import type { DocLink } from '#lib/shared/utils/llm/docs.js';
 

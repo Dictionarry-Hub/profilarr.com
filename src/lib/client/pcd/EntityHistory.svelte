@@ -1,14 +1,12 @@
 <script lang="ts">
-	import {
-		Clock,
-		ExternalLink,
-		FileText,
-		Regex,
-		Ruler,
-		Settings,
-		SlidersHorizontal,
-		Tags
-	} from '@lucide/svelte';
+	import Clock from '@lucide/svelte/icons/clock';
+	import ExternalLink from '@lucide/svelte/icons/external-link';
+	import FileText from '@lucide/svelte/icons/file-text';
+	import Regex from '@lucide/svelte/icons/regex';
+	import Ruler from '@lucide/svelte/icons/ruler';
+	import Settings from '@lucide/svelte/icons/settings';
+	import SlidersHorizontal from '@lucide/svelte/icons/sliders-horizontal';
+	import Tags from '@lucide/svelte/icons/tags';
 	import type { Component } from 'svelte';
 	import AdaptiveList from '#lib/client/ui/adaptive-list/AdaptiveList.svelte';
 	import Badge from '#lib/client/ui/badge/Badge.svelte';

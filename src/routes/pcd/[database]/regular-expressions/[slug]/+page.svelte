@@ -10,7 +10,8 @@
 	import type { PageFormatAction } from '#lib/client/ui/page-actions/types.ts';
 	import SEO from '#lib/client/ui/utils/SEO.svelte';
 	import type { Column } from '#lib/client/ui/table/types.ts';
-	import { FlaskConical, Regex } from '@lucide/svelte';
+	import FlaskConical from '@lucide/svelte/icons/flask-conical';
+	import Regex from '@lucide/svelte/icons/regex';
 
 	let { data } = $props();
 	const regex = $derived(data.regex);

@@ -46,5 +46,34 @@ export default defineConfig(
 			'svelte/no-at-html-tags': 'warn',
 			'svelte/no-navigation-without-resolve': 'off'
 		}
+	},
+	{
+		files: ['src/**/*.{ts,js,svelte}'],
+		rules: {
+			'@typescript-eslint/no-restricted-imports': [
+				'error',
+				{
+					paths: [
+						{
+							name: '@lucide/svelte',
+							message: "Import each icon from '@lucide/svelte/icons/<name>'",
+							allowTypeImports: true
+						},
+						{
+							name: '@lucide/svelte/icons',
+							message: "Import each icon from '@lucide/svelte/icons/<name>'",
+							allowTypeImports: true
+						}
+					]
+				}
+			],
+			'no-restricted-syntax': [
+				'error',
+				{
+					selector: 'ImportExpression[source.value=/^@lucide\\/svelte(\\/icons)?$/]',
+					message: "Import each icon from '@lucide/svelte/icons/<name>'"
+				}
+			]
+		}
 	}
 );
