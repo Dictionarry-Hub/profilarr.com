@@ -10,6 +10,28 @@ over markup, accessibility, and styling.
 Components live in `src/lib/client/ui/` organized by purpose. Each component gets its own directory
 (e.g., `button/Button.svelte`).
 
+## Icons
+
+Import Lucide icons individually from their subpath module, not from the `@lucide/svelte` root
+barrel:
+
+```ts
+import House from '@lucide/svelte/icons/house';
+import Trash2 from '@lucide/svelte/icons/trash';
+```
+
+Importing from the root package pulls the full icon set through Vite SSR in dev and ships an
+oversized client dev bundle. ESLint enforces this rule across `src/` for both static and dynamic
+imports. Type-only imports from the root package
+(`import type { LucideIcon, LucideProps } from '@lucide/svelte'`) remain allowed.
+
+When using an aliased icon name (such as `Trash2`), import from its canonical filename under
+`@lucide/svelte/icons/` (`trash`) because alias entrypoints do not ship `.svelte.d.ts` type
+declarations.
+
+Theme icons backed by `@lucide/lab` icon nodes live in `src/lib/client/ui/theme/icons/` and render
+through the internal `LabIcon.svelte` SVG wrapper instead of importing `Icon` from `@lucide/svelte`.
+
 ## Components
 
 ### Utils
