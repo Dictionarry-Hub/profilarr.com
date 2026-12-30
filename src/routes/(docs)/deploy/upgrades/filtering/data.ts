@@ -1,4 +1,5 @@
-import { Eye, Funnel } from '@lucide/svelte';
+import Eye from '@lucide/svelte/icons/eye';
+import Funnel from '@lucide/svelte/icons/funnel';
 import type { MarkdownColumn, Screenshot } from '#lib/shared/utils/llm/components.js';
 
 // Component data for the Filtering page. The page renders it and the Markdown

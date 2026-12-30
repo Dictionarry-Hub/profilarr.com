@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { browser } from '$app/env';
-	import { Search, X } from '@lucide/svelte';
+	import Search from '@lucide/svelte/icons/search';
+	import X from '@lucide/svelte/icons/x';
 	import { untrack, type Snippet } from 'svelte';
 	import Button from '#lib/client/ui/button/Button.svelte';
 	import Dialog from '#lib/client/ui/dialog/Dialog.svelte';

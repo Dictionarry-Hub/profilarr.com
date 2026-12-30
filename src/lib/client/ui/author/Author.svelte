@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { User, ExternalLink } from '@lucide/svelte';
+	import User from '@lucide/svelte/icons/user';
+	import ExternalLink from '@lucide/svelte/icons/external-link';
 	import Tooltip from '#lib/client/ui/tooltip/Tooltip.svelte';
 
 	interface Props {

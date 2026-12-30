@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { Pin } from '@lucide/svelte';
+	import Pin from '@lucide/svelte/icons/pin';
 
 	interface Heading {
 		id: string;

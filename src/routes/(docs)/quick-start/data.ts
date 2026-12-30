@@ -1,4 +1,6 @@
-import { Film, SlidersHorizontal, Tags } from '@lucide/svelte';
+import Film from '@lucide/svelte/icons/film';
+import SlidersHorizontal from '@lucide/svelte/icons/sliders-horizontal';
+import Tags from '@lucide/svelte/icons/tags';
 import type { CodeExample, Screenshot } from '#lib/shared/utils/llm/components.js';
 
 // Component data for the Quick Start page. The page renders it and the

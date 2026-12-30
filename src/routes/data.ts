@@ -1,4 +1,6 @@
-import { FlaskConical, Hammer, Send } from '@lucide/svelte';
+import FlaskConical from '@lucide/svelte/icons/flask-conical';
+import Hammer from '@lucide/svelte/icons/hammer';
+import Send from '@lucide/svelte/icons/send';
 import type { Screenshot } from '#lib/shared/utils/llm/components.js';
 
 // Component data for the home page. The page renders it and the Markdown

@@ -1,7 +1,7 @@
 <script
 	lang="ts"
 	generics="T">
-	import { X } from '@lucide/svelte';
+	import X from '@lucide/svelte/icons/x';
 	import type { Snippet } from 'svelte';
 	import Badge from '#lib/client/ui/badge/Badge.svelte';
 	import Dropdown from '#lib/client/ui/dropdown/Dropdown.svelte';

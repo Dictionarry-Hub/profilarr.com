@@ -14,7 +14,12 @@
 // CSS file.
 
 import type { Component } from 'svelte';
-import { Cat, Laptop, Moon, Pencil, Sun, WavesHorizontal } from '@lucide/svelte';
+import Cat from '@lucide/svelte/icons/cat';
+import Laptop from '@lucide/svelte/icons/laptop';
+import Moon from '@lucide/svelte/icons/moon';
+import Pencil from '@lucide/svelte/icons/pencil';
+import Sun from '@lucide/svelte/icons/sun';
+import WavesHorizontal from '@lucide/svelte/icons/waves-horizontal';
 import AstronautHelmet from './icons/AstronautHelmet.svelte';
 import FloppyDisk2 from './icons/FloppyDisk2.svelte';
 import Ufo from './icons/Ufo.svelte';

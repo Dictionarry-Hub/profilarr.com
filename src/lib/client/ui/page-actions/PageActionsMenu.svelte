@@ -1,15 +1,13 @@
 <script lang="ts">
-	import {
-		Check,
-		ChevronDown,
-		CircleAlert,
-		Copy,
-		Download,
-		FileCode,
-		FileText,
-		LayoutTemplate,
-		SquarePen
-	} from '@lucide/svelte';
+	import Check from '@lucide/svelte/icons/check';
+	import ChevronDown from '@lucide/svelte/icons/chevron-down';
+	import CircleAlert from '@lucide/svelte/icons/circle-alert';
+	import Copy from '@lucide/svelte/icons/copy';
+	import Download from '@lucide/svelte/icons/download';
+	import FileCode from '@lucide/svelte/icons/file-code';
+	import FileText from '@lucide/svelte/icons/file-text';
+	import LayoutTemplate from '@lucide/svelte/icons/layout-template';
+	import SquarePen from '@lucide/svelte/icons/square-pen';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import { onMount } from 'svelte';

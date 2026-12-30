@@ -1,13 +1,11 @@
 <script lang="ts">
-	import {
-		Info,
-		TriangleAlert,
-		OctagonAlert,
-		Lightbulb,
-		StickyNote,
-		Quote,
-		HandHelping
-	} from '@lucide/svelte';
+	import Info from '@lucide/svelte/icons/info';
+	import TriangleAlert from '@lucide/svelte/icons/triangle-alert';
+	import OctagonAlert from '@lucide/svelte/icons/octagon-alert';
+	import Lightbulb from '@lucide/svelte/icons/lightbulb';
+	import StickyNote from '@lucide/svelte/icons/sticky-note';
+	import Quote from '@lucide/svelte/icons/quote';
+	import HandHelping from '@lucide/svelte/icons/hand-helping';
 	import type { Component, Snippet } from 'svelte';
 
 	type CalloutType = 'info' | 'warning' | 'danger' | 'tip' | 'note' | 'quote' | 'help';

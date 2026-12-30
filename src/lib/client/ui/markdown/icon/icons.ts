@@ -1,4 +1,6 @@
-import { FlaskConical, SlidersVertical, type LucideIcon } from '@lucide/svelte';
+import FlaskConical from '@lucide/svelte/icons/flask-conical';
+import SlidersVertical from '@lucide/svelte/icons/sliders-vertical';
+import type { LucideIcon } from '@lucide/svelte';
 
 // Icons an authored page can show inline with InlineIcon, keyed by the name
 // the page writes. Each one matches the icon Profilarr shows on the control the

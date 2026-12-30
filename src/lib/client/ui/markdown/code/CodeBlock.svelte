@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { Component, Snippet } from 'svelte';
-	import { Copy, Check } from '@lucide/svelte';
+	import Copy from '@lucide/svelte/icons/copy';
+	import Check from '@lucide/svelte/icons/check';
 	import Button from '#lib/client/ui/button/Button.svelte';
 	import { highlight } from './highlight.js';
 	import { wrapIndents } from './indent.js';

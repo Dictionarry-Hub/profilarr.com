@@ -2,7 +2,7 @@
 	import { page } from '$app/state';
 	import SEO from '#lib/client/ui/utils/SEO.svelte';
 	import Button from '#lib/client/ui/button/Button.svelte';
-	import { House } from '@lucide/svelte';
+	import House from '@lucide/svelte/icons/house';
 
 	interface ErrorContent {
 		title: string;
