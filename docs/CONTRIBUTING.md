@@ -135,3 +135,10 @@ For code contributions, AI tools may be used as assistants, but the code must be
 responsible for every line, the reasoning behind it, and the ability to explain it. PR descriptions
 and review replies must reflect your own understanding. Maintainers may close PRs that appear to be
 unreviewed generated output.
+
+Personal agent configuration, hooks, skills, and session scratch (`AGENTS.md`, `CLAUDE.md`,
+`.agents/`, `.claude/`, `.notes/`, and similar tool files) are treated as personal dotfiles and
+ignored by `.gitignore`. Do not commit agent tooling into the repository; any convention or
+architectural detail that contributors or agents need to know belongs in `docs/`. For an example of
+managing personal agent setups outside project repositories, see
+[santiagosayshey/agent-dotfiles](https://github.com/santiagosayshey/agent-dotfiles).
