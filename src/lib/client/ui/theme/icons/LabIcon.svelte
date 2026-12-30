@@ -1,8 +1,11 @@
 <script lang="ts">
-	import type { LucideIconNode, LucideProps } from '@lucide/svelte';
+	import type { LucideProps } from '@lucide/svelte';
+
+	type LabIconElement = 'circle' | 'ellipse' | 'line' | 'path' | 'polygon' | 'polyline' | 'rect';
+	type LabIconNode = readonly [elementName: LabIconElement, attrs: Record<string, string>];
 
 	type Props = LucideProps & {
-		iconNode: LucideIconNode[];
+		iconNode: readonly LabIconNode[];
 	};
 
 	let {
