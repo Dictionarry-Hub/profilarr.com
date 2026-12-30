@@ -122,7 +122,6 @@ describe('buildQualityProfileEntry', () => {
 		expect(entry.url).toBe('/pcd/dictionarry/quality-profiles/1080p-encode');
 		expect(entry.type).toBe('quality-profile');
 		expect(entry.blurb).toBe('Balanced 1080p encodes. See the guide for details.');
-		expect(entry.elo).toBe(1500);
 	});
 
 	it('truncates long descriptions at a word boundary', () => {

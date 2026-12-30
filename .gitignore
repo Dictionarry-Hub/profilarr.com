@@ -4,7 +4,6 @@ node_modules
 .output
 .vercel
 .netlify
-.wrangler
 /.svelte-kit
 /build
 
@@ -29,9 +28,6 @@ src/lib/data/pcd/
 
 # Generated API data
 src/lib/data/api/
-
-# Generated Elo ratings
-src/lib/data/elo/
 
 # Coding agents and session scratch
 # Agent configs, hooks, skills, and notes are treated like personal dotfiles

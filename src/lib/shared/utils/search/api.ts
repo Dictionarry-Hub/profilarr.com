@@ -1,9 +1,8 @@
 import type { ApiSpec } from '#lib/types/api.ts';
-import { BASELINE_ELO, type SearchEntry } from './types.js';
+import type { SearchEntry } from './types.js';
 
 // One entry per API operation. The HTML API reference is a single page with
 // per-endpoint anchor ids (id={operationId}), so entries anchor into it.
-// Anchored URLs are full identity keys for Elo like any other route.
 
 export function buildApiEndpointEntries(spec: ApiSpec): SearchEntry[] {
 	const page = `/api/v${spec.version}`;
@@ -14,8 +13,7 @@ export function buildApiEndpointEntries(spec: ApiSpec): SearchEntry[] {
 			url: `${page}#${endpoint.operationId}`,
 			type: 'api-endpoint',
 			blurb: `${endpoint.method} ${spec.baseUrl}${endpoint.path}`,
-			keywords: [tag.name, 'api endpoint'],
-			elo: BASELINE_ELO
+			keywords: [tag.name, 'api endpoint']
 		}))
 	);
 }

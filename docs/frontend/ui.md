@@ -424,11 +424,10 @@ for two seconds; failures use the same pattern with the danger state.
 The site search: the sidebar search field and its command palette over the client-side scorer (see
 [backend/search.md](../backend/search.md)). Renders `SearchInput` in `popup` mode with the `mod+k`
 shortcut, so Ctrl+K / Cmd+K opens and closes it. The popup lazy-loads the core and active-database
-index files on first open and renders a flat ranked list with type `Badge`s, exactly the order the
-scorer returns. Empty query shows the global most-popular entries. Arrow keys and Enter navigate
-through `SearchInput`'s `onkeydown`; clicks and Enter record a click event (a no-op until the Elo
-store ships) and `goto` the result. The query resets on close, so the sidebar field always reads as
-an empty search. Mounted once in the sidebar.
+index files on first open and renders a flat ranked list with type `Badge`s, in the exact order the
+scorer returns. An empty query shows a prompt to start typing. Arrow keys and Enter navigate through
+`SearchInput`'s `onkeydown`; clicks and Enter close the popup and `goto` the result. The query
+resets on close, so the sidebar field always reads as an empty search. Mounted once in the sidebar.
 
 | Prop       | Type     | Required | Default |
 | ---------- | -------- | -------- | ------- |

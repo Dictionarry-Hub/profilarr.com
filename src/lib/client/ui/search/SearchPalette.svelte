@@ -3,14 +3,8 @@
 	import Badge from '#lib/client/ui/badge/Badge.svelte';
 	import SearchInput from '#lib/client/ui/input/SearchInput.svelte';
 	import Kbd from '#lib/client/ui/kbd/Kbd.svelte';
-	import { popular, search, type SearchResult } from '#lib/client/search/index.ts';
-	import { SEARCH } from '#lib/client/search/constants.ts';
-	import {
-		loadSearchIndex,
-		SEARCH_ELO_ENABLED,
-		type LoadedSearch
-	} from '#lib/client/search/load.ts';
-	import { recordClick } from '#lib/client/search/clicks.ts';
+	import { search, type SearchIndex, type SearchResult } from '#lib/client/search/index.ts';
+	import { loadSearchIndex } from '#lib/client/search/load.ts';
 	import type { SearchEntryType } from '#lib/shared/utils/search/types.ts';
 
 	interface Props {
@@ -19,8 +13,6 @@
 	}
 
 	let { database }: Props = $props();
-
-	const POPULAR_LIMIT = 8;
 
 	type BadgeColor = 'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info';
 
@@ -41,22 +33,15 @@
 	let open = $state(false);
 	let query = $state('');
 	let selected = $state(0);
-	let loaded = $state<LoadedSearch | null>(null);
+	let index = $state<SearchIndex | null>(null);
 	let loadFailed = $state(false);
 	let listEl: HTMLElement | undefined = $state();
 
-	const isPopular = $derived(query.trim() === '');
+	const isEmpty = $derived(query.trim() === '');
 
 	const results = $derived.by((): SearchResult[] => {
-		if (!loaded) return [];
-		return isPopular
-			? SEARCH_ELO_ENABLED
-				? popular(loaded.index, POPULAR_LIMIT)
-				: []
-			: search(loaded.index, query, {
-					queryRatings: loaded.queryRatings,
-					useElo: SEARCH_ELO_ENABLED
-				});
+		if (!index || isEmpty) return [];
+		return search(index, query);
 	});
 
 	// Load (or reload on database switch) while open. The stale flag guards
@@ -68,7 +53,7 @@
 		loadSearchIndex(target)
 			.then((result) => {
 				if (stale) return;
-				loaded = result;
+				index = result;
 				loadFailed = false;
 			})
 			.catch(() => {
@@ -100,17 +85,6 @@
 	});
 
 	function activate(result: SearchResult) {
-		// Battles record a fixed prefix, not the scrollable display list, so
-		// they are identical-sized on every device. A deeper click appends
-		// the clicked route: it beat everything ranked above it.
-		const shown = results.slice(0, SEARCH.SHOWN_RECORD_LIMIT).map((r) => r.entry.url);
-		if (!shown.includes(result.entry.url)) shown.push(result.entry.url);
-
-		recordClick({
-			query: query.trim(),
-			clicked: result.entry.url,
-			shown
-		});
 		open = false;
 		goto(result.entry.url);
 	}
@@ -136,19 +110,13 @@
 			<p class="px-4 py-10 text-center text-sm text-text-muted">
 				The search index failed to load.
 			</p>
-		{:else if !loaded}
+		{:else if !index}
 			<p class="px-4 py-10 text-center text-sm text-text-muted">Loading index...</p>
 		{:else if results.length === 0}
 			<p class="px-4 py-10 text-center text-sm text-text-muted">
-				{isPopular ? 'Start typing to search.' : `No results for "${query}".`}
+				{isEmpty ? 'Start typing to search.' : `No results for "${query}".`}
 			</p>
 		{:else}
-			{#if isPopular}
-				<div
-					class="px-4 pt-3 pb-1 text-xs font-semibold tracking-wide text-text-muted uppercase">
-					Popular
-				</div>
-			{/if}
 			<ul
 				role="listbox"
 				aria-label="Search results"

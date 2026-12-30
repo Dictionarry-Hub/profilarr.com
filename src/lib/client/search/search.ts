@@ -1,11 +1,11 @@
-import { BASELINE_ELO, type SearchEntry } from '#lib/shared/utils/search/types.ts';
+import type { SearchEntry } from '#lib/shared/utils/search/types.ts';
 import { SEARCH } from './constants.js';
 import { damerauLevenshtein } from './distance.js';
-import { termKey, tokenize } from './normalize.js';
+import { tokenize } from './normalize.js';
 
 // The ranking pipeline: normalize, match per token in tiers, aggregate to an
-// entry text score, gate, then blend Elo with a flatness-adaptive weight.
-// Pure functions over plain data. See docs/backend/search.md.
+// entry text score, gate, and rank. Pure functions over plain data. See
+// docs/backend/search.md.
 
 interface PreparedEntry {
 	entry: SearchEntry;
@@ -24,10 +24,6 @@ export interface SearchResult {
 }
 
 export interface SearchOptions {
-	/** Per-term effective ratings (term -> route -> rating). */
-	queryRatings?: Record<string, Record<string, number>>;
-	/** Whether global and per-term Elo ratings affect result order. */
-	useElo?: boolean;
 	limit?: number;
 }
 
@@ -75,11 +71,6 @@ function bestFieldScore(query: string, item: PreparedEntry): number {
 	return best;
 }
 
-/** Elo's expected-score formula: maps a rating to 0..1 around the baseline. */
-function eloNorm(rating: number): number {
-	return 1 / (1 + 10 ** ((BASELINE_ELO - rating) / 400));
-}
-
 export function search(
 	index: SearchIndex,
 	query: string,
@@ -92,11 +83,10 @@ export function search(
 	const matrix = index.items.map((item) => tokens.map((token) => bestFieldScore(token, item)));
 
 	// A token matching nothing in the entire index is qualifier language
-	// ("best"): dropped from scoring, counted as exploratory intent. A token
-	// matching some entries discriminates, and entries missing it pay for it.
+	// ("best") and is dropped from scoring. A token matching some entries
+	// discriminates, and entries missing it pay for it.
 	const realIndices = tokens.map((_, i) => i).filter((i) => matrix.some((row) => row[i] > 0));
 	if (realIndices.length === 0) return [];
-	const exploratory = realIndices.length < tokens.length;
 
 	// How strongly each token matches anywhere in the corpus. An entry missing
 	// a token is penalized in proportion: missing a strong keyword ("sonarr")
@@ -129,36 +119,13 @@ export function search(
 	});
 	if (candidates.length === 0) return [];
 
-	// Stage 4: gate relative to the top candidate, then blend Elo with a
-	// weight that grows as the top text scores flatten.
+	// Stage 4: gate relative to the top candidate and rank by text score.
 	candidates.sort((a, b) => b.text - a.text);
 	const top = candidates[0].text;
 	const gated = candidates.filter((c) => c.text >= SEARCH.RELATIVE_GATE * top);
 
-	let eloWeight = 0;
-	if (options.useElo !== false) {
-		const second = gated[1]?.text ?? top;
-		const spread = (top - second) / top;
-		let flatness = 1 - Math.min(spread / SEARCH.SPREAD_REF, 1);
-		if (exploratory) flatness = Math.max(flatness, SEARCH.EXPLORATORY_FLATNESS);
-		eloWeight =
-			SEARCH.ELO_WEIGHT_MIN + (SEARCH.ELO_WEIGHT_MAX - SEARCH.ELO_WEIGHT_MIN) * flatness;
-	}
-
-	const table = options.useElo === false ? undefined : options.queryRatings?.[termKey(query)];
-	const results = gated.map(({ item, text }) => {
-		const rating = table?.[item.entry.url] ?? item.entry.elo;
-		return { entry: item.entry, score: (1 - eloWeight) * text + eloWeight * eloNorm(rating) };
-	});
+	const results = gated.map(({ item, text }) => ({ entry: item.entry, score: text }));
 
 	results.sort((a, b) => b.score - a.score || a.entry.title.localeCompare(b.entry.title));
 	return results.slice(0, options.limit ?? SEARCH.LIMIT);
-}
-
-/** Top entries by global Elo rating for the palette's empty state. */
-export function popular(index: SearchIndex, limit: number = SEARCH.LIMIT): SearchResult[] {
-	return [...index.items]
-		.sort((a, b) => b.entry.elo - a.entry.elo || a.entry.title.localeCompare(b.entry.title))
-		.slice(0, limit)
-		.map((item) => ({ entry: item.entry, score: eloNorm(item.entry.elo) }));
 }

@@ -1,5 +1,5 @@
 import type { DevLogIndexEntry } from '../llm/devlog.js';
-import { BASELINE_ELO, type SearchEntry } from './types.js';
+import type { SearchEntry } from './types.js';
 
 export function buildDevLogEntry(devLog: DevLogIndexEntry): SearchEntry {
 	return {
@@ -7,7 +7,6 @@ export function buildDevLogEntry(devLog: DevLogIndexEntry): SearchEntry {
 		url: `/dev-logs/${devLog.slug}`,
 		type: 'dev-log',
 		blurb: devLog.blurb ?? '',
-		keywords: [...(devLog.tags ?? []), 'dev log'],
-		elo: BASELINE_ELO
+		keywords: [...(devLog.tags ?? []), 'dev log']
 	};
 }

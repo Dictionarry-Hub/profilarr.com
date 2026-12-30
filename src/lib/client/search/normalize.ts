@@ -10,12 +10,3 @@ export function tokenize(text: string): string[] {
 		.split(/[^a-z0-9]+/)
 		.filter(Boolean);
 }
-
-/**
- * Canonical key for per-term rating lookups: normalized tokens, sorted, so
- * "profile 1080p" and "1080p profile" share a key. Must match the
- * normalization compile:elo applies when building query-ratings.json.
- */
-export function termKey(query: string): string {
-	return tokenize(query).sort().join(' ');
-}

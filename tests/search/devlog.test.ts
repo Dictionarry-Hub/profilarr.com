@@ -17,8 +17,7 @@ describe('buildDevLogEntry', () => {
 			url: '/dev-logs/show-your-work',
 			type: 'dev-log',
 			blurb: 'Upgrades, operations, testing, and treating preference like math.',
-			keywords: ['profilarr v2', 'architecture', 'dev log'],
-			elo: 1500
+			keywords: ['profilarr v2', 'architecture', 'dev log']
 		});
 	});
 

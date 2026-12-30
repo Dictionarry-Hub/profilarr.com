@@ -132,8 +132,7 @@ browser stays under `/pcd/<database>`. The PCD branch shows each page's index st
 │       └── nav.json
 ├── search-index
 │   ├── core.json
-│   ├── {database}.json
-│   └── query-ratings.json
+│   └── {database}.json
 ├── sitemap.xml
 ├── robots.txt
 └── llms.txt

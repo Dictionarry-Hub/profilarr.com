@@ -60,16 +60,14 @@ describe('buildApiEndpointEntries', () => {
 				url: '/api/v1#getDatabases',
 				type: 'api-endpoint',
 				blurb: 'GET /api/v1/databases',
-				keywords: ['Databases', 'api endpoint'],
-				elo: 1500
+				keywords: ['Databases', 'api endpoint']
 			},
 			{
 				title: 'Delete a database',
 				url: '/api/v1#deleteDatabase',
 				type: 'api-endpoint',
 				blurb: 'DELETE /api/v1/databases/{id}',
-				keywords: ['Databases', 'api endpoint'],
-				elo: 1500
+				keywords: ['Databases', 'api endpoint']
 			}
 		]);
 	});
