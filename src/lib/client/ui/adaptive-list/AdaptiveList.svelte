@@ -49,8 +49,7 @@
 {/if}
 
 <!-- Card view (below @2xl in adaptive view, all widths in cards view) -->
-<div
-	class="grid grid-cols-1 gap-3 @md:grid-cols-2 {view === 'adaptive' ? '@2xl:hidden' : ''}">
+<div class="grid grid-cols-1 gap-3 @md:grid-cols-2 {view === 'adaptive' ? '@2xl:hidden' : ''}">
 	{#each data as row, i (i)}
 		{#if href?.(row)}
 			<a

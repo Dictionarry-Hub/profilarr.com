@@ -164,9 +164,9 @@ positioning - the consumer controls those via class passthrough.
 `src/lib/client/ui/adaptive-list/AdaptiveList.svelte`
 
 Responsive data list driven by Tailwind `@container` queries against the content column: renders a
-`Table` (with horizontal scroll on overflow) at `@2xl` (`42rem`) and above, and a `Card` grid
-(one column below `@md`, two columns from `@md` / `28rem`) below. `view="cards"` skips the table
-and renders the one-to-two column card grid at every width (for small datasets where a table is
+`Table` (with horizontal scroll on overflow) at `@2xl` (`42rem`) and above, and a `Card` grid (one
+column below `@md`, two columns from `@md` / `28rem`) below. `view="cards"` skips the table and
+renders the one-to-two column card grid at every width (for small datasets where a table is
 ceremony); `columns` is then unused. Generic over the row type, which must carry a string index
 signature. Used by the PCD entity detail pages and the API reference.
 
@@ -471,9 +471,9 @@ that opens the field in a `Dialog` with the `results` snippet below it and the o
 snippet under that; the button shows the current value, so a query typed in the popup stays visible
 after it closes. `popupPlaceholder` overrides the placeholder inside the popup, where there is room
 for more detail. `responsive` is inline at `@2xl` (`42rem` container width) and up and a popup
-below, matching `AdaptiveList`'s table and card breakpoint. The value is shared between the field and the popup. `onkeydown` runs for
-both inputs before the built-in handling; calling `preventDefault()` skips it, so consumers can add
-keyboard navigation over their results.
+below, matching `AdaptiveList`'s table and card breakpoint. The value is shared between the field
+and the popup. `onkeydown` runs for both inputs before the built-in handling; calling
+`preventDefault()` skips it, so consumers can add keyboard navigation over their results.
 
 `leading` renders inside the field before the text, in the inline field, the popup trigger, and the
 popup (used for filter badges; the field wraps onto more lines as it fills). `error` shows a message
@@ -671,11 +671,11 @@ a title link back to `#top`. Renders nothing on pages without id'd headings. Hea
 No props. Positioning is owned by the root layout, not the component, using `:root` shell layout
 tokens in `src/routes/layout.css` (`--layout-sidebar-width: 20rem`, `--layout-content-width: 56rem`,
 `--layout-toc-width: 14rem`, `--layout-toc-gap: 2rem`). Every route uses the unified `56rem` (`4xl`)
-content column inside an `@container` wrapper. Below `1500px`, the content column centers in `<main>`
-and the TOC rail is hidden. At `1500px` and above, `.page-shell` switches to a two-column CSS Grid
-with a sticky reserved right rail (`position: sticky`) that scrolls internally when taller than the
-viewport and stays reserved even on pages without headings so navigation never shifts content
-horizontally.
+content column inside an `@container` wrapper. Below `1500px`, the content column centers in
+`<main>` and the TOC rail is hidden. At `1500px` and above, `.page-shell` switches to a two-column
+CSS Grid with a sticky reserved right rail (`position: sticky`) that scrolls internally when taller
+than the viewport and stays reserved even on pages without headings so navigation never shifts
+content horizontally.
 
 ### Dropdown
 

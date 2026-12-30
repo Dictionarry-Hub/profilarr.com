@@ -24,8 +24,8 @@
 		artifactPath="/wiki.md">
 		{#snippet description()}
 			<p>
-				Background reading for anyone who wants to understand the methodology, not just use the
-				profiles.
+				Background reading for anyone who wants to understand the methodology, not just use
+				the profiles.
 			</p>
 		{/snippet}
 		{#snippet cell(row, column)}
