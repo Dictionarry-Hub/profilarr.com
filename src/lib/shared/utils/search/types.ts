@@ -1,7 +1,5 @@
 // Search index entry shape. See docs/backend/search.md.
 
-export const BASELINE_ELO = 1500;
-
 export type SearchEntryType =
 	| 'doc'
 	| 'dev-log'
@@ -18,13 +16,11 @@ export type SearchEntryType =
 export interface SearchEntry {
 	/** Display name. */
 	title: string;
-	/** Route; the identity key joining entries, ratings, and click events. */
+	/** Target route URL. */
 	url: string;
 	type: SearchEntryType;
 	/** Short description; displayed in results and searchable. */
 	blurb: string;
 	/** Searchable but never displayed (tags, arr types, quality names). */
 	keywords: string[];
-	/** Rating baked in at build time. */
-	elo: number;
 }

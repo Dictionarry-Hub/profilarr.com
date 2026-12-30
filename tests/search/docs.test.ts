@@ -19,8 +19,7 @@ describe('buildDocEntry', () => {
 			url: '/quick-start',
 			type: 'doc',
 			blurb: 'A first Profilarr setup from start to finish.',
-			keywords: ['docs', 'documentation'],
-			elo: 1500
+			keywords: ['docs', 'documentation']
 		});
 	});
 

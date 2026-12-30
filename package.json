@@ -23,13 +23,9 @@
 		"test": "vitest run",
 		"test:watch": "vitest",
 		"compile:pcd": "tsx tooling/pcd/index.ts",
-		"compile:api": "tsx tooling/api/index.ts",
-		"compile:elo": "tsx tooling/elo/index.ts",
-		"worker:dev": "wrangler dev -c worker/wrangler.jsonc",
-		"worker:migrate": "wrangler d1 migrations apply dictionarry-clicks --local -c worker/wrangler.jsonc"
+		"compile:api": "tsx tooling/api/index.ts"
 	},
 	"devDependencies": {
-		"@cloudflare/workers-types": "^5.20260924.1",
 		"@eslint/js": "^10.0.1",
 		"@icons-pack/svelte-simple-icons": "^7.2.0",
 		"@sveltejs/adapter-static": "^4.0.1",
@@ -59,8 +55,7 @@
 		"typescript": "^6.0.2",
 		"typescript-eslint": "^8.70.1",
 		"vite": "^8.4.0",
-		"vitest": "^5.1.2",
-		"wrangler": "^4.137.0"
+		"vitest": "^5.1.2"
 	},
 	"dependencies": {
 		"@lucide/lab": "^0.7.0",

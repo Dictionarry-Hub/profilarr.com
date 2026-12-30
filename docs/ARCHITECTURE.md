@@ -35,7 +35,7 @@ runtime server.
 ### Backend
 
 - [Content](./backend/content.md) - Content layers: Profilarr docs, PCD browser, dev logs
-- [Search](./backend/search.md) - Client-side fuzzy search, Elo ranking
+- [Search](./backend/search.md) - Client-side fuzzy search
 - [LLM Consumption](./backend/llm.md) - Markdown artifacts, copy buttons, AI-consumable content
 - [Entity Exports](./backend/exports.md) - YAML artifacts and application export boundaries
 

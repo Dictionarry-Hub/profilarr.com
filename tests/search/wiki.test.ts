@@ -17,8 +17,7 @@ describe('buildWikiEntry', () => {
 			url: '/wiki/anatomy-of-a-profile',
 			type: 'wiki',
 			blurb: 'How profiles, custom formats, and regex fit together.',
-			keywords: ['profiles', 'radarr', 'sonarr', 'wiki article'],
-			elo: 1500
+			keywords: ['profiles', 'radarr', 'sonarr', 'wiki article']
 		});
 	});
 

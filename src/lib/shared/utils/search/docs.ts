@@ -1,6 +1,6 @@
 import { docFullTitle, docPath, type DocIndexEntry } from '../llm/docs.js';
 import { articleBody } from '../llm/md.js';
-import { BASELINE_ELO, type SearchEntry } from './types.js';
+import type { SearchEntry } from './types.js';
 
 const DOC_KEYWORDS = ['docs', 'documentation'];
 
@@ -11,8 +11,7 @@ export function buildDocEntry(doc: DocIndexEntry, parentTitle?: string): SearchE
 		url: docPath(doc.slug),
 		type: 'doc',
 		blurb: doc.blurb ?? '',
-		keywords: [...(doc.keywords ?? []), ...DOC_KEYWORDS],
-		elo: BASELINE_ELO
+		keywords: [...(doc.keywords ?? []), ...DOC_KEYWORDS]
 	};
 }
 
@@ -77,8 +76,7 @@ export function buildDocSectionEntries(
 			url: `${docPath(doc.slug)}#${heading.anchor}`,
 			type: 'doc',
 			blurb: `Section of ${where}`,
-			keywords: DOC_KEYWORDS,
-			elo: BASELINE_ELO
+			keywords: DOC_KEYWORDS
 		};
 	});
 }

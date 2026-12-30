@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { createIndex, popular, search, type SearchResult } from '#lib/client/search/index.ts';
+import { createIndex, search, type SearchResult } from '#lib/client/search/index.ts';
 import { damerauLevenshtein } from '#lib/client/search/distance.ts';
-import { termKey, tokenize } from '#lib/client/search/normalize.ts';
+import { tokenize } from '#lib/client/search/normalize.ts';
 import type { SearchEntry } from '#lib/shared/utils/search/types.ts';
 
 function entry(overrides: Partial<SearchEntry> = {}): SearchEntry {
@@ -11,7 +11,6 @@ function entry(overrides: Partial<SearchEntry> = {}): SearchEntry {
 		type: 'doc',
 		blurb: '',
 		keywords: [],
-		elo: 1500,
 		...overrides
 	};
 }
@@ -29,13 +28,6 @@ describe('tokenize', () => {
 		expect(tokenize('Café au  Lait!')).toEqual(['cafe', 'au', 'lait']);
 		expect(tokenize('WEB-DL 1080p')).toEqual(['web', 'dl', '1080p']);
 		expect(tokenize('  ')).toEqual([]);
-	});
-});
-
-describe('termKey', () => {
-	it('normalizes and token-sorts so word order does not matter', () => {
-		expect(termKey('Profile  1080p')).toBe('1080p profile');
-		expect(termKey('1080p profile')).toBe('1080p profile');
 	});
 });
 
@@ -178,82 +170,6 @@ describe('gate', () => {
 	});
 });
 
-describe('elo blend', () => {
-	it('breaks ties between equal text matches by rating', () => {
-		const results = run('hd profile', [
-			entry({ title: 'HD Profile Alpha', url: '/a', elo: 1500 }),
-			entry({ title: 'HD Profile Beta', url: '/b', elo: 1700 })
-		]);
-
-		expect(titles(results)[0]).toBe('HD Profile Beta');
-	});
-
-	it('does not let a high rating overturn a clearly better text match', () => {
-		const results = run('quality profiles', [
-			entry({ title: 'Quality Profiles Guide', url: '/a', elo: 1400 }),
-			entry({ title: 'Quality Settings', url: '/b', elo: 2200 })
-		]);
-
-		expect(titles(results)[0]).toBe('Quality Profiles Guide');
-	});
-
-	it('never admits an irrelevant page regardless of rating', () => {
-		const results = run('1080p balanced', [
-			entry({ title: '1080p Balanced', url: '/a', elo: 1400 }),
-			entry({ title: 'Donuts', blurb: 'A grilled cheese story.', url: '/b', elo: 3000 })
-		]);
-
-		expect(titles(results)).toEqual(['1080p Balanced']);
-	});
-});
-
-describe('per-term ratings', () => {
-	const entries = [
-		entry({ title: '1080p Profile Alpha', url: '/a', elo: 1500 }),
-		entry({ title: '1080p Profile Beta', url: '/b', elo: 1500 })
-	];
-
-	it('uses the term table when the normalized query matches', () => {
-		const results = run('1080p profile', entries, {
-			queryRatings: { '1080p profile': { '/b': 1800 } }
-		});
-
-		expect(titles(results)[0]).toBe('1080p Profile Beta');
-	});
-
-	it('normalizes term keys with token sort', () => {
-		const results = run('profile 1080p', entries, {
-			queryRatings: { '1080p profile': { '/b': 1800 } }
-		});
-
-		expect(titles(results)[0]).toBe('1080p Profile Beta');
-	});
-
-	it('falls back to global elo when the term is absent', () => {
-		const results = run('1080p profile', entries, {
-			queryRatings: { 'unrelated term': { '/b': 1800 } }
-		});
-
-		expect(titles(results)[0]).toBe('1080p Profile Alpha');
-	});
-
-	it('ignores global and per-term ratings when Elo is disabled', () => {
-		const results = run(
-			'1080p profile',
-			[
-				entry({ title: '1080p Profile Alpha', url: '/a', elo: 1200 }),
-				entry({ title: '1080p Profile Beta', url: '/b', elo: 2200 })
-			],
-			{
-				queryRatings: { '1080p profile': { '/b': 2400 } },
-				useElo: false
-			}
-		);
-
-		expect(titles(results)[0]).toBe('1080p Profile Alpha');
-	});
-});
-
 describe('results', () => {
 	it('respects the limit option and defaults to 15', () => {
 		const entries = Array.from({ length: 20 }, (_, i) =>
@@ -271,32 +187,5 @@ describe('results', () => {
 		]);
 
 		expect(titles(results)).toEqual(['Profile Alpha', 'Profile Beta']);
-	});
-});
-
-describe('popular', () => {
-	it('returns the highest rated entries first, using global ratings only', () => {
-		const results = popular(
-			createIndex([
-				entry({ title: 'Beta', url: '/b', elo: 1600 }),
-				entry({ title: 'Alpha', url: '/a', elo: 1800 }),
-				entry({ title: 'Gamma', url: '/c', elo: 1500 })
-			])
-		);
-
-		expect(titles(results)).toEqual(['Alpha', 'Beta', 'Gamma']);
-	});
-
-	it('respects the limit and breaks rating ties by title', () => {
-		const results = popular(
-			createIndex([
-				entry({ title: 'Beta', url: '/b', elo: 1500 }),
-				entry({ title: 'Alpha', url: '/a', elo: 1500 }),
-				entry({ title: 'Top', url: '/t', elo: 1900 })
-			]),
-			2
-		);
-
-		expect(titles(results)).toEqual(['Top', 'Alpha']);
 	});
 });

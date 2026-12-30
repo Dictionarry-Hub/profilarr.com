@@ -5,14 +5,6 @@ export const SEARCH = {
 	/** Default displayed result count (constant across breakpoints). */
 	LIMIT: 15,
 
-	/**
-	 * How many top results a click event records as "shown". A fixed prefix,
-	 * not the display list: Elo battles stay identical-sized and viewport-
-	 * independent, and never punish results nobody scrolled to. A click
-	 * deeper than the prefix appends the clicked route.
-	 */
-	SHOWN_RECORD_LIMIT: 8,
-
 	// Field weights: where a token matches matters.
 	WEIGHT_TITLE: 1,
 	WEIGHT_KEYWORD: 0.65,
@@ -37,15 +29,5 @@ export const SEARCH = {
 	COVERAGE_FACTOR: 0.15,
 
 	/** Candidates below this fraction of the top text score are dropped. */
-	RELATIVE_GATE: 0.5,
-
-	// Flatness-adaptive Elo weight: decisive text rankings keep Elo near the
-	// minimum, clustered ones slide toward the maximum. SPREAD_REF is the
-	// top-two relative gap considered fully decisive.
-	SPREAD_REF: 0.25,
-	ELO_WEIGHT_MIN: 0.05,
-	ELO_WEIGHT_MAX: 0.3,
-
-	/** Flatness floor when the query contains qualifier language ("best"). */
-	EXPLORATORY_FLATNESS: 0.8
+	RELATIVE_GATE: 0.5
 } as const;
