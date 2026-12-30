@@ -95,8 +95,6 @@
 		);
 	});
 	const yamlView = $derived(mounted && page.url.searchParams.get('view') === 'yaml');
-	// PCD pages are tables and diffs, not prose, so they get a wider column.
-	const wideContent = $derived(database.isPcdRoute(page.url.pathname));
 
 	// Sync database from URL when on PCD routes
 	$effect(() => {
@@ -148,7 +146,7 @@
 {/if}
 
 <div
-	class="fixed top-(--banner-height) left-0 flex h-[calc(100vh-var(--banner-height))] w-80 flex-col bg-bg font-sans text-text">
+	class="fixed top-(--banner-height) left-0 flex h-[calc(100vh-var(--banner-height))] w-(--layout-sidebar-width) flex-col bg-bg font-sans text-text">
 	<!-- Navbar: logo, database switcher, and theme switcher. The database switcher only shows
 	     when the build compiled more than one database; production ships Dictionarry alone.
 	     The logo links home. The negative margin keeps it aligned while the padding gives the
@@ -385,26 +383,26 @@
 	</div>
 </div>
 
-<main class="min-h-screen bg-bg pt-(--banner-height) pl-80 font-sans text-text">
+<main
+	class="min-h-screen bg-bg pt-(--banner-height) pl-(--layout-sidebar-width) font-sans text-text">
 	<div
 		id="top"
-		class="content-area mx-auto px-6 py-10 {wideContent
-			? 'content-wide max-w-5xl'
-			: 'max-w-3xl'}">
-		<div class="relative">
-			{@render children()}
-
-			<!-- Floats beside any page that renders an <article>; renders nothing elsewhere.
-			     YAML views omit it because they replace the page headings with source. -->
-			<div class="toc-float">
-				<div class="toc-sticky">
-					{#if !yamlView}
-						{#key page.url.pathname}
-							<TableOfContents />
-						{/key}
-					{/if}
-				</div>
+		class="page-shell">
+		<div class="content-col min-w-0 px-6 py-10">
+			<div class="@container">
+				{@render children()}
 			</div>
+		</div>
+
+		<!-- Reserved rail beside the content column at >= 1500px so pages without a
+		     TOC stay aligned with pages that have one. YAML views omit the TOC
+		     because they replace the page headings with source. -->
+		<div class="toc-rail">
+			{#if !yamlView}
+				{#key page.url.pathname}
+					<TableOfContents />
+				{/key}
+			{/if}
 		</div>
 	</div>
 </main>
@@ -421,43 +419,38 @@
 		--banner-height: 2.25rem;
 	}
 
-	.toc-float {
+	.page-shell {
+		width: 100%;
+		max-width: var(--layout-content-width);
+		margin-inline: auto;
+	}
+
+	.toc-rail {
 		display: none;
-		position: absolute;
-		top: 0;
-		left: 100%;
-		margin-left: 2rem;
 	}
 
-	.toc-sticky {
-		position: fixed;
-		top: calc(var(--banner-height) + 2rem);
-		max-height: calc(100vh - var(--banner-height) - 4rem);
-		overflow-y: auto;
-	}
-
-	/* The TOC floats once the column plus the panel fit beside the sidebar.
-	   Content is shifted left by half the panel's footprint so the pair
-	   reads as centered. Wide columns need the larger breakpoint. */
-	@media (min-width: 1280px) {
-		.content-area:not(.content-wide) {
-			margin-left: calc(50% - 24rem - 9rem);
-			margin-right: auto;
+	/* The TOC rail appears once the content column, gap, and panel fit beside
+	   the sidebar (320px + 896px + 32px + 224px = 1472px, leaving 14px outer
+	   gutters at 1500px). The rail stays reserved even when empty so pages do
+	   not shift horizontally between TOC and TOC-less routes. */
+	@media (min-width: 1500px) {
+		.page-shell {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) var(--layout-toc-width);
+			column-gap: var(--layout-toc-gap);
+			align-items: start;
+			max-width: calc(
+				var(--layout-content-width) + var(--layout-toc-gap) + var(--layout-toc-width)
+			);
 		}
 
-		.content-area:not(.content-wide) .toc-float {
+		.toc-rail {
 			display: block;
-		}
-	}
-
-	@media (min-width: 1600px) {
-		.content-wide {
-			margin-left: calc(50% - 32rem - 9rem);
-			margin-right: auto;
-		}
-
-		.content-wide .toc-float {
-			display: block;
+			position: sticky;
+			top: calc(var(--banner-height) + 2.5rem);
+			margin-block: 2.5rem;
+			max-height: calc(100vh - var(--banner-height) - 5rem);
+			overflow-y: auto;
 		}
 	}
 </style>

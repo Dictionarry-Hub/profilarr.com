@@ -100,7 +100,7 @@
 
 <style>
 	.toc {
-		width: 14rem;
+		width: 100%;
 	}
 
 	.toc-header {
@@ -118,7 +118,7 @@
 
 	.toc-tree {
 		display: grid;
-		grid-template-columns: auto 1fr;
+		grid-template-columns: auto minmax(0, 1fr);
 	}
 
 	.toc-line-track {
@@ -138,6 +138,7 @@
 		flex-direction: column;
 		gap: 0.125rem;
 		margin-left: -0.75rem;
+		min-width: 0;
 	}
 
 	.toc-link {
@@ -149,6 +150,7 @@
 		color: var(--theme-text-muted);
 		text-decoration: none;
 		transition: color 0.15s;
+		overflow-wrap: anywhere;
 	}
 
 	.toc-link:hover {

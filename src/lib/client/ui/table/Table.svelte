@@ -122,103 +122,108 @@
 
 <!-- lint-disable no-raw-ui -->
 <div class="overflow-hidden rounded-card border border-border bg-surface-muted shadow-card">
-	<table class="w-full border-collapse text-sm">
-		<thead>
-			<tr class="border-b border-border bg-surface">
-				{#each columns as col (col.key)}
-					<th
-						class="px-4 py-3 font-medium text-text-muted {col.align === 'center'
-							? 'text-center'
-							: col.align === 'right'
-								? 'text-right'
-								: 'text-left'} {col.width ?? ''}">
-						{#if col.sortable}
-							<button
-								type="button"
-								class="inline-flex items-center gap-1 transition-colors hover:text-text"
-								onclick={() => toggleSort(col.key)}>
-								{@render headerLabel(col)}
-								{#if sortKey === col.key}
-									{#if sortDir === 'asc'}
-										<ChevronUp size={14} />
-									{:else}
-										<ChevronDown size={14} />
-									{/if}
-								{/if}
-							</button>
-						{:else}
-							<span class="inline-flex items-center gap-1">
-								{@render headerLabel(col)}
-							</span>
-						{/if}
-					</th>
-				{/each}
-				{#if expanded}
-					<th class="w-8"></th>
-				{/if}
-			</tr>
-		</thead>
-		<tbody>
-			{#each sorted as row, idx (idx)}
-				<tr
-					class="border-b border-border-subtle last:border-b-0 {isInteractive(row, idx)
-						? 'group/row cursor-pointer transition-colors hover:bg-surface-hover'
-						: ''}"
-					onclick={() => rowClick(row, idx)}>
+	<div class="overflow-x-auto">
+		<table class="w-full border-collapse text-sm">
+			<thead>
+				<tr class="border-b border-border bg-surface">
 					{#each columns as col (col.key)}
-						<td
-							class="px-4 py-3 {col.align === 'center'
+						<th
+							class="px-4 py-3 font-medium text-text-muted {col.align === 'center'
 								? 'text-center'
 								: col.align === 'right'
 									? 'text-right'
-									: 'text-left'}">
-							{#if cell}
-								{@render cell(row, col)}
+									: 'text-left'} {col.width ?? ''}">
+							{#if col.sortable}
+								<button
+									type="button"
+									class="inline-flex items-center gap-1 transition-colors hover:text-text"
+									onclick={() => toggleSort(col.key)}>
+									{@render headerLabel(col)}
+									{#if sortKey === col.key}
+										{#if sortDir === 'asc'}
+											<ChevronUp size={14} />
+										{:else}
+											<ChevronDown size={14} />
+										{/if}
+									{/if}
+								</button>
 							{:else}
-								{row[col.key] ?? ''}
+								<span class="inline-flex items-center gap-1">
+									{@render headerLabel(col)}
+								</span>
 							{/if}
-						</td>
+						</th>
 					{/each}
 					{#if expanded}
-						<td class="px-2 py-3 text-center">
-							{#if expandableSet.has(idx)}
-								<Button
-									type="button"
-									variant="ghost"
-									size="sm"
-									icon={ChevronRight}
-									iconClass="transition-transform {expandedRows.has(idx)
-										? 'rotate-90'
-										: ''}"
-									onclick={(e: MouseEvent) => {
-										e.stopPropagation();
-										toggleExpand(idx);
-									}} />
-							{/if}
-						</td>
+						<th class="w-8"></th>
 					{/if}
 				</tr>
-				{#if expanded && expandedRows.has(idx) && expandableSet.has(idx)}
-					<tr class="border-b border-border-subtle last:border-b-0">
+			</thead>
+			<tbody>
+				{#each sorted as row, idx (idx)}
+					<tr
+						class="border-b border-border-subtle last:border-b-0 {isInteractive(
+							row,
+							idx
+						)
+							? 'group/row cursor-pointer transition-colors hover:bg-surface-hover'
+							: ''}"
+						onclick={() => rowClick(row, idx)}>
+						{#each columns as col (col.key)}
+							<td
+								class="px-4 py-3 {col.align === 'center'
+									? 'text-center'
+									: col.align === 'right'
+										? 'text-right'
+										: 'text-left'}">
+								{#if cell}
+									{@render cell(row, col)}
+								{:else}
+									{row[col.key] ?? ''}
+								{/if}
+							</td>
+						{/each}
+						{#if expanded}
+							<td class="px-2 py-3 text-center">
+								{#if expandableSet.has(idx)}
+									<Button
+										type="button"
+										variant="ghost"
+										size="sm"
+										icon={ChevronRight}
+										iconClass="transition-transform {expandedRows.has(idx)
+											? 'rotate-90'
+											: ''}"
+										onclick={(e: MouseEvent) => {
+											e.stopPropagation();
+											toggleExpand(idx);
+										}} />
+								{/if}
+							</td>
+						{/if}
+					</tr>
+					{#if expanded && expandedRows.has(idx) && expandableSet.has(idx)}
+						<tr class="border-b border-border-subtle last:border-b-0">
+							<td
+								colspan={colCount}
+								class="bg-surface px-4 py-4">
+								{@render expanded(row)}
+							</td>
+						</tr>
+					{/if}
+				{/each}
+			</tbody>
+			{#if footer}
+				<tfoot>
+					<tr class="border-t border-border-subtle">
 						<td
 							colspan={colCount}
-							class="bg-surface px-4 py-4">
-							{@render expanded(row)}
+							class="p-1.5">
+							{@render footer()}
 						</td>
 					</tr>
-				{/if}
-			{/each}
-		</tbody>
-		{#if footer}
-			<tfoot>
-				<tr class="border-t border-border-subtle">
-					<td
-						colspan={colCount}
-						class="p-1.5">
-						{@render footer()}
-					</td>
-				</tr>
-			</tfoot>
-		{/if}
-	</table>
+				</tfoot>
+			{/if}
+		</table>
+	</div>
 </div>

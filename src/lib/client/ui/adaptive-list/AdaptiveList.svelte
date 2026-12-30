@@ -36,8 +36,8 @@
 </script>
 
 {#if view === 'adaptive'}
-	<!-- Table view (lg+) -->
-	<div class="hidden lg:block">
+	<!-- Table view (@2xl+) -->
+	<div class="hidden @2xl:block">
 		<Table
 			{data}
 			{columns}
@@ -48,11 +48,8 @@
 	</div>
 {/if}
 
-<!-- Card view (below lg in adaptive view, all breakpoints in cards view) -->
-<div
-	class="grid grid-cols-1 gap-3 sm:grid-cols-2 {view === 'adaptive'
-		? 'md:grid-cols-3 lg:hidden'
-		: ''}">
+<!-- Card view (below @2xl in adaptive view, all widths in cards view) -->
+<div class="grid grid-cols-1 gap-3 @md:grid-cols-2 {view === 'adaptive' ? '@2xl:hidden' : ''}">
 	{#each data as row, i (i)}
 		{#if href?.(row)}
 			<a
@@ -71,7 +68,7 @@
 </div>
 
 {#if footer}
-	<div class="mt-3 {view === 'adaptive' ? 'lg:hidden' : ''}">
+	<div class="mt-3 {view === 'adaptive' ? '@2xl:hidden' : ''}">
 		{@render footer()}
 	</div>
 {/if}
