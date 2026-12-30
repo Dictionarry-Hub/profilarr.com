@@ -122,7 +122,8 @@
 
 <!-- lint-disable no-raw-ui -->
 <div class="overflow-hidden rounded-card border border-border bg-surface-muted shadow-card">
-	<table class="w-full border-collapse text-sm">
+	<div class="overflow-x-auto">
+		<table class="w-full border-collapse text-sm">
 		<thead>
 			<tr class="border-b border-border bg-surface">
 				{#each columns as col (col.key)}
@@ -220,5 +221,6 @@
 				</tr>
 			</tfoot>
 		{/if}
-	</table>
+		</table>
+	</div>
 </div>

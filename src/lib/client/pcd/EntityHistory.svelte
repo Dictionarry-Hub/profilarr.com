@@ -193,15 +193,15 @@
 			{/each}
 		</div>
 	{:else if view.kind === 'markdown-replace'}
-		<div class="mt-1 grid gap-2 sm:grid-cols-2">
-			<div>
+		<div class="mt-1 grid gap-2 @xl:grid-cols-2">
+			<div class="min-w-0">
 				<p class="mb-1 text-xs text-text-muted">Before</p>
 				<div class="{proseBox} {view.beforeHtml === '' ? 'italic' : ''}">
 					<!-- eslint-disable-next-line svelte/no-at-html-tags -- markdown parsed at build time -->
 					{@html view.beforeHtml || 'empty'}
 				</div>
 			</div>
-			<div>
+			<div class="min-w-0">
 				<p class="mb-1 text-xs text-text-muted">After</p>
 				<div class="{proseBox} {view.afterHtml === '' ? 'italic' : ''}">
 					<!-- eslint-disable-next-line svelte/no-at-html-tags -- markdown parsed at build time -->
@@ -210,15 +210,15 @@
 			</div>
 		</div>
 	{:else}
-		<div class="mt-1 grid gap-2 sm:grid-cols-2">
-			<div>
+		<div class="mt-1 grid gap-2 @xl:grid-cols-2">
+			<div class="min-w-0">
 				<p class="mb-1 text-xs text-text-muted">Before</p>
 				<pre
 					class="{diffBox} mt-0 break-words whitespace-pre-wrap {view.before === ''
 						? 'italic'
 						: ''}">{view.before === '' ? 'empty' : view.before}</pre>
 			</div>
-			<div>
+			<div class="min-w-0">
 				<p class="mb-1 text-xs text-text-muted">After</p>
 				<pre
 					class="{diffBox} mt-0 break-words whitespace-pre-wrap {view.after === ''

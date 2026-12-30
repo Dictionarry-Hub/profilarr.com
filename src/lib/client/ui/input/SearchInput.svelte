@@ -16,7 +16,7 @@
 		label?: string;
 		/**
 		 * inline: a text field. popup: a button that opens the field in a dialog.
-		 * responsive: inline at lg and up, popup below.
+		 * responsive: inline at @2xl and up, popup below.
 		 */
 		mode?: 'inline' | 'popup' | 'responsive';
 		/** A single key, optionally prefixed with `mod+` for Ctrl or Cmd: '/' or 'mod+k'. */
@@ -72,9 +72,9 @@
 		right: 'rounded-r-control'
 	};
 
-	// Responsive mode renders both and lets the breakpoint pick one.
-	const inlineDisplay = $derived(mode === 'responsive' ? 'hidden lg:flex' : 'flex');
-	const triggerDisplay = $derived(mode === 'responsive' ? 'flex lg:hidden' : 'flex');
+	// Responsive mode renders both and lets the container breakpoint pick one.
+	const inlineDisplay = $derived(mode === 'responsive' ? 'hidden @2xl:flex' : 'flex');
+	const triggerDisplay = $derived(mode === 'responsive' ? 'flex @2xl:hidden' : 'flex');
 	const radius = $derived(roundedClasses[rounded]);
 
 	const boxClass =
@@ -120,7 +120,7 @@
 	}
 
 	// A modifier shortcut toggles an open popup closed, like the palettes it
-	// imitates. In responsive mode the inline field is hidden below lg, and a
+	// imitates. In responsive mode the inline field is hidden below @2xl, and a
 	// hidden element has no offsetParent.
 	function activate() {
 		if (open) {
@@ -253,7 +253,7 @@
 		{@render append?.()}
 	</div>
 	{#if mode !== 'popup'}
-		<div class={mode === 'responsive' ? 'hidden lg:block' : ''}>
+		<div class={mode === 'responsive' ? 'hidden @2xl:block' : ''}>
 			{@render errorMessage()}
 		</div>
 	{/if}
@@ -263,7 +263,7 @@
 	<Dialog
 		bind:open
 		ariaLabel={label ?? placeholder}
-		class="mt-[12svh] mb-auto max-h-[60svh] w-full max-w-xl"
+		class="mt-[12svh] mb-auto max-h-[60svh] w-[calc(100%-2rem)] max-w-xl"
 		{footer}>
 		{#snippet header()}
 			<div class="px-4 py-3">

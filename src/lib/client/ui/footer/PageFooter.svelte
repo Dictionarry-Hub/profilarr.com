@@ -17,7 +17,7 @@
 			<p class="text-sm font-semibold text-text-muted">Next</p>
 			<span class="h-px flex-1 bg-border-muted"></span>
 		</div>
-		<div class="grid gap-3 sm:grid-cols-2">
+		<div class="grid gap-3 @lg:grid-cols-2">
 			{#each links as link (link.href)}
 				<Card
 					as="a"
