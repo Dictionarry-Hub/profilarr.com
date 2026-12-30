@@ -14,6 +14,14 @@ html {
 @import '../styles/themes/sketchbook.css';
 @import '../styles/prose.css';
 
+/* Shell geometry tokens. Kept outside --theme-* because themes do not vary layout. */
+:root {
+	--layout-sidebar-width: 20rem;
+	--layout-content-width: 56rem;
+	--layout-toc-width: 14rem;
+	--layout-toc-gap: 2rem;
+}
+
 /* Anchor jumps from the table of contents land with breathing room.
    Covers non-prose article pages (API reference, PCD); prose.css
    declares the same value for prose content. */
