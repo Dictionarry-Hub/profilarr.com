@@ -120,12 +120,13 @@ export function search(
 	if (candidates.length === 0) return [];
 
 	// Stage 4: gate relative to the top candidate and rank by text score.
-	candidates.sort((a, b) => b.text - a.text);
-	const top = candidates[0].text;
+	let top = candidates[0].text;
+	for (const candidate of candidates) {
+		if (candidate.text > top) top = candidate.text;
+	}
 	const gated = candidates.filter((c) => c.text >= SEARCH.RELATIVE_GATE * top);
 
 	const results = gated.map(({ item, text }) => ({ entry: item.entry, score: text }));
-
 	results.sort((a, b) => b.score - a.score || a.entry.title.localeCompare(b.entry.title));
 	return results.slice(0, options.limit ?? SEARCH.LIMIT);
 }
