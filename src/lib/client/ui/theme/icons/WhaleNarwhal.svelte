@@ -1,10 +1,11 @@
 <script lang="ts">
-	import { Icon, type LucideProps } from '@lucide/svelte';
+	import type { LucideProps } from '@lucide/svelte';
 	import { whaleNarwhal } from '@lucide/lab';
+	import LabIcon from './LabIcon.svelte';
 
 	let props: LucideProps = $props();
 </script>
 
-<Icon
+<LabIcon
 	iconNode={whaleNarwhal}
 	{...props} />
